@@ -99,8 +99,6 @@ h1{font:700 clamp(34px,6vw,64px)/1 var(--display);text-transform:uppercase;margi
 .dm{margin-top:18px;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
 .dm-btn{display:inline-block;font:700 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:15px 22px;border-radius:999px;border:2px solid #111;background:var(--pink);color:#111;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.5deg);transition:transform .15s ease,box-shadow .15s ease}
 .dm-btn:hover,.dm-btn:focus-visible{transform:rotate(0) translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
-.dm-phrase{font-size:15px;line-height:1.5}
-.dm-phrase .copy{margin-left:4px;vertical-align:1px}
 .lede-next{margin:16px 0 0;font-size:15px;color:var(--ink-soft);max-width:36em}
 .price-stamp{background:var(--sheet);border:2px solid var(--ink);padding:16px 18px;border-radius:6px;box-shadow:6px 6px 0 var(--ink);transform:rotate(1.2deg);max-width:340px}
 .price-stamp b{font:700 40px/1 var(--display)}
@@ -315,10 +313,9 @@ body.is-reg .only-std{display:none!important}
     <div class="cover-grid">
       <div>
         <h1 id="issueTitle">Альбом «Сидзима»</h1>
-        <p class="lede only-std">Правила подождут. Сначала напишите нам, и мы ответим на любой вопрос.</p>
+        <p class="lede only-std">Правила подождут. Сначала напишите нам в Instagram, что хотите стать участником альбома, и мы ответим на любой вопрос.</p>
         <div class="dm only-std">
           <a class="dm-btn" id="dmBtn" href="https://ig.me/m/lingerlong.art" target="_blank" rel="noopener">Написать в Instagram</a>
-          <div class="dm-phrase">Фраза: <b id="dmText">Хочу стать участником альбома</b> <button type="button" class="copy" id="dmCopy">скопировать</button></div>
         </div>
         <p class="lede-next only-std">Когда будете готовы, листайте ниже: под каждым разделом кнопка «Прочитано», в конце анкета.</p>
         <p class="lede only-reg">Здесь всё, что нужно знать до заявки. Под каждым разделом кнопка «Прочитано», в конце страницы анкета.</p>
@@ -766,13 +763,20 @@ function boot(C){
     else if (k === 'contactMain' || k === 'contactTech') el.href = 'https://t.me/' + encodeURIComponent(v); });
   if ($('#ver2')) $('#ver2').textContent = C.version;
   $('#issueTitle').textContent = 'Альбом «' + String(C.issue||'').replace(/^альбом\s*/i,'').replace(/[«»"]/g,'') + '»';
-  // кнопка «Написать в Instagram» в шапке: директ аккаунта проекта + копирование фразы
-  (function(){ var ig = String(C.instagram||'').replace(/^@/,''); if (ig) $('#dmBtn').href = 'https://ig.me/m/' + encodeURIComponent(ig);
-    var btn = $('#dmCopy'); if (!btn) return;
-    btn.addEventListener('click', function(){ var t = $('#dmText').textContent;
-      function ok(){ btn.textContent = 'скопировано'; setTimeout(function(){ btn.textContent = 'скопировать'; }, 1800); }
-      function fb(){ try { var ta=document.createElement('textarea'); ta.value=t; ta.setAttribute('readonly',''); ta.style.position='fixed'; ta.style.opacity='0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); ok(); } catch(e){} }
-      try { if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, fb); else fb(); } catch(e){ fb(); } });
+  // кнопка «Написать в Instagram» в шапке: на телефоне — приложение Instagram (профиль проекта, там «Отправить сообщение»), на компьютере — директ в веб-версии
+  (function(){ var ig = String(C.instagram||'').replace(/^@/,''), btn = $('#dmBtn'); if (!ig || !btn) return;
+    var web = 'https://ig.me/m/' + encodeURIComponent(ig), prof = 'https://www.instagram.com/' + encodeURIComponent(ig) + '/';
+    btn.href = web;
+    var ua = navigator.userAgent || '', isAndroid = /Android/i.test(ua), isIOS = /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    if (!isAndroid && !isIOS) return;
+    btn.addEventListener('click', function(e){ e.preventDefault();
+      if (isAndroid) { location.href = 'intent://instagram.com/_u/' + encodeURIComponent(ig) + '/#Intent;package=com.instagram.android;scheme=https;S.browser_fallback_url=' + encodeURIComponent(prof) + ';end'; return; }
+      var left = false, t = setTimeout(function(){ if (!left && !document.hidden) location.href = prof; }, 1600);
+      function gone(){ left = true; clearTimeout(t); }
+      document.addEventListener('visibilitychange', function(){ if (document.hidden) gone(); }, {once:true});
+      window.addEventListener('pagehide', gone, {once:true});
+      location.href = 'instagram://user?username=' + encodeURIComponent(ig);
+    });
   })();
   $('#operator').textContent = C.operator;
   // исполнитель и УНП (Настройки → OPERATOR_UNP): строка внизу сайта и в юридическом разделе; УНП пуст — не показываем
