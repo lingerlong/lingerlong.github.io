@@ -2,6 +2,16 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
+<link rel="preload" as="image" href="cover-sidzima.jpg">
+<link rel="preload" as="image" href="mini-1.jpg">
+<link rel="preload" as="image" href="mini-2.jpg">
+<link rel="preload" as="image" href="mini-3.jpg">
+<link rel="preload" as="image" href="mini-4.jpg">
+<link rel="preload" as="image" href="mini-5.jpg">
+<link rel="preload" as="image" href="cover-5.jpg">
+<link rel="preload" as="image" href="cover-8.jpg">
+<link rel="preload" as="image" href="cover-2.jpg">
+<link rel="preload" as="image" href="bird-branch.webp?v=2">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Linger Long · Правила для участников</title>
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -624,6 +634,7 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
 /* снег гаснет к границе блоков и мягко появляется в следующем */
 .cover .snow{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 94%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 94%)}
 .shelf .snow{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 70%,transparent 96%);mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 70%,transparent 96%)}
+.glass:not(.touched) .mini-page,.glass:not(.touched) .mini-album,.glass:not(.touched) #stampPrice{animation:none!important}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -1197,6 +1208,7 @@ function boot(C){
       var gap = n > 1 ? Math.min(base, (room - w * n) / (n - 1)) : 0;
       for (var i = 0; i < n; i++) it[i].style.marginRight = (i < n - 1 ? gap : 0) + 'px'; }); }
   window.addEventListener('resize', fitPics);
+  ['#hcMinus','#hcPlus','#hcMinus2','#hcPlus2'].forEach(function(q){ $(q).addEventListener('click', function(){ $('.glass').classList.add('touched'); }, true); });
   $('#hcMinus').addEventListener('click', function(){ if (hcN > 1) { hcN--; setStamp(); } });
   $('#hcPlus').addEventListener('click', function(){ if (hcN < C.maxPages) { hcN++; setStamp(); } });
   $('#hcMinus2').addEventListener('click', function(){ if (hcX > 0) { hcX--; setStamp(); } });
