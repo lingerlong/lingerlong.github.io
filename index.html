@@ -565,6 +565,15 @@ html{overflow-x:clip}
 @media (max-width:420px){.cover .apply-till,.cover .apply-till[id]{display:block;text-align:center;border:0;padding:2px 0 0;background:none;font-size:17px}
   .cover .lede-next{text-align:center;margin-left:auto;margin-right:auto}
   .cover .lede-next a{margin-left:auto;margin-right:auto}}
+.shelf{overflow:hidden}
+.book-stage{overflow:hidden;padding-top:10px;padding-bottom:26px}
+.pg-end{position:relative;height:100%}
+.pg-mark{position:absolute;left:0;right:0;top:36%;text-align:center;color:#fff;text-shadow:0 2px 14px rgba(0,0,0,.35)}
+.pg-mark b{display:block;font:400 clamp(30px,5.4vw,58px)/.9 var(--slab);letter-spacing:.01em}
+.pg-mark i{display:block;font:400 clamp(30px,5vw,54px)/.8 var(--script);font-style:normal;transform:rotate(-4deg) translateX(16%)}
+.pg-mark span{display:block;margin-top:22px;font:500 clamp(9px,1.3vw,13px)/1.3 var(--display);letter-spacing:.16em;text-transform:uppercase;opacity:.85}
+.pg-end.dark .pg-mark{color:#1E2A57;text-shadow:none}
+.pg-end.dark .pg-mark i{color:#D4553F}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -573,7 +582,7 @@ html{overflow-x:clip}
 <header class="cover">
   <div class="wrap">
     <div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <div class="hero-bird" aria-hidden="true"><img class="hb-branch" src="bird-branch.png" alt="" width="710" height="637"><img class="hb-body" src="bird-body.png" alt="" width="171" height="188"></div>
+    <div class="hero-bird" aria-hidden="true"><img class="hb-branch" src="hero-bird.png" alt="" width="710" height="637"></div>
     <div class="hero">
       <div class="hero-txt">
         <div class="mast" aria-label="Linger long"><span class="slab">LINGER</span><span class="script">long</span></div>
@@ -964,7 +973,6 @@ html{overflow-x:clip}
     </section>
 
     <section class="final only-std" id="apply" aria-labelledby="applyH">
-      <img class="land-bird" src="bird-body.png" alt="" aria-hidden="true" width="171" height="188">
       <h2 id="applyH">Хотите в альбом?</h2>
       <p class="muted">Согласие с правилами вы отмечаете в самой анкете, без него она не отправится.</p>
       <a class="btn-main" id="applyBtn2" href="#" target="_blank" rel="noopener">Подать заявку</a>
@@ -1218,17 +1226,6 @@ function boot(C){
       el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px'); g.style.opacity = '1'; });
       el.addEventListener('pointerleave', function(){ g.style.opacity = '0'; }); }); })();
 
-  // снегирь: ветка остаётся, птица улетает при прокрутке вниз и садится у нижней кнопки «Подать заявку»
-  (function(){ var wrap = $('.hero-bird'), body = $('.hb-body'), land = $('.land-bird'); if (!wrap || !body) return;
-    var tick = false, mid = 0;
-    function measure(){ var r = wrap.getBoundingClientRect(); mid = r.top + (window.scrollY || 0) + r.height * .4; place(); }
-    function place(){ tick = false; body.classList.toggle('gone', (window.scrollY || 0) + innerHeight * .42 > mid); }
-    window.addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(place); } }, {passive:true});
-    window.addEventListener('orientationchange', function(){ setTimeout(measure, 300); }); window.addEventListener('load', measure); measure();
-    if (land && 'IntersectionObserver' in window) new IntersectionObserver(function(en){ en.forEach(function(e){ land.classList.toggle('in', e.isIntersecting); }); }, {threshold: .55}).observe($('#apply'));
-    else if (land) land.classList.add('in');
-  })();
-
   // «Заглянуть внутрь»: несколько страниц альбома в окне
   (function(){ var dlg = $('#peek'); if (!dlg || !dlg.showModal) { $$('.peek-btn span').forEach(function(e){ e.hidden = true; }); return; }
     var flip = null;
@@ -1242,7 +1239,7 @@ function boot(C){
         for (i = 1; i <= n; i++) h += '<div class="pg"><img src="peek-' + k + '-' + i + '.jpg" alt="Страница альбома"></div>';
         h += '<div class="pg"><div class="pg-text"><b>Это только несколько страниц</b><span>Целиком альбом получают его участники: на бумаге и в электронном виде.</span></div></div>';
         if (n % 2 === 0) h += '<div class="pg"><div class="pg-text"><b>В каждом альбоме 52 страницы</b><span>Портреты, интервью, стихи, проза, фотографии и картины участников.</span></div></div>';
-        h += '<div class="pg" data-density="hard"><img src="back-' + k + '.jpg" alt="Задняя обложка альбома"></div>';
+        h += '<div class="pg" data-density="hard"><div class="pg-end' + (k === '8' ? ' dark' : '') + '"><img src="back-' + k + '.jpg" alt="Задняя обложка альбома"><div class="pg-mark"><b>LINGER</b><i>long</i><span>проект творцов современности</span></div></div></div>';
         book.innerHTML = h; $('#bookStage').appendChild(book); $('#bookWrap').hidden = false;
         flip = new St.PageFlip(book, {width: 420, height: 592, size: 'stretch', minWidth: 250, maxWidth: 480, minHeight: 352, maxHeight: 677, showCover: true, usePortrait: true, mobileScrollSupport: true, maxShadowOpacity: .45, flippingTime: 800});
         flip.loadFromHTML($$('.pg', book));
