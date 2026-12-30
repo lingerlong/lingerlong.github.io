@@ -100,6 +100,10 @@ h1{font:700 clamp(34px,6vw,64px)/1 var(--display);text-transform:uppercase;margi
 .dm-btn{display:inline-block;font:700 18px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:15px 22px;border-radius:999px;border:2px solid #111;background:var(--pink);color:#111;text-decoration:none;box-shadow:4px 4px 0 var(--ink);transform:rotate(-1.5deg);transition:transform .15s ease,box-shadow .15s ease}
 .dm-btn:hover,.dm-btn:focus-visible{transform:rotate(0) translate(-1px,-1px);box-shadow:6px 6px 0 var(--ink)}
 .lede-next{margin:16px 0 0;font-size:15px;color:var(--ink-soft);max-width:36em}
+.apply-till{display:inline-block;margin:16px 0 0;font:700 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:8px 12px;border:2px solid var(--ink);border-radius:999px;background:var(--sheet);color:var(--ink);transform:rotate(-1deg)}
+.dm-alt{font-size:15px;color:var(--ink);text-underline-offset:3px}
+.side-apply{display:block;text-align:center;font:700 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:13px 14px;border-radius:999px;border:2px solid var(--ink);background:var(--pink);color:#111;text-decoration:none}
+.side-apply:hover,.side-apply:focus-visible{box-shadow:4px 4px 0 var(--ink)}
 .price-stamp{background:var(--sheet);border:2px solid var(--ink);padding:16px 18px;border-radius:6px;box-shadow:6px 6px 0 var(--ink);transform:rotate(1.2deg);max-width:340px}
 .price-stamp b{font:700 40px/1 var(--display)}
 .price-stamp small{display:block;color:var(--ink-soft);font-size:14px;line-height:1.4;margin-top:6px}
@@ -313,11 +317,13 @@ body.is-reg .only-std{display:none!important}
     <div class="cover-grid">
       <div>
         <h1 id="issueTitle">Альбом «Сидзима»</h1>
-        <p class="lede only-std">Правила подождут. Сначала напишите нам в Instagram, что хотите стать участником альбома, и мы ответим на любой вопрос.</p>
+        <p class="lede only-std">Печатный альбом поэтов, писателей, художников, фотографов и мастеров Беларуси. У каждого участника свои страницы: портрет, интервью, ваши работы и QR-код, по которому вы сами читаете свои стихи или рассказ.</p>
+        <p class="apply-till only-std" id="applyTill" hidden></p>
         <div class="dm only-std">
-          <a class="dm-btn" id="dmBtn" href="https://ig.me/m/lingerlong.art" target="_blank" rel="noopener">Написать в Instagram</a>
+          <a class="dm-btn" id="applyBtn" href="#agree" target="_blank" rel="noopener">Подать заявку</a>
+          <a class="dm-alt" id="dmBtn" href="https://ig.me/m/lingerlong.art" target="_blank" rel="noopener">или задать вопрос в Instagram</a>
         </div>
-        <p class="lede-next only-std">Когда будете готовы, листайте ниже: под каждым разделом кнопка «Прочитано», в конце анкета.</p>
+        <p class="lede-next only-std">Заявка ни к чему не обязывает: отвечаем в течение трёх дней, оплата только после одобрения и когда вы увидите свои страницы. Правила ниже, согласие с ними вы подтверждаете в анкете.</p>
         <p class="lede only-reg">Здесь всё, что нужно знать до заявки. Под каждым разделом кнопка «Прочитано», в конце страницы анкета.</p>
       </div>
       <div class="cover-note">
@@ -421,7 +427,7 @@ body.is-reg .only-std{display:none!important}
       <span class="bracket">раздел 3</span>
       <h2>Как попасть в альбом</h2>
       <ol class="steps">
-        <li><b>Правила</b>Читаете эту страницу и отмечаете согласие внизу.</li>
+        <li><b>Правила</b>Читаете эту страницу<span class="only-std">: что входит, сколько стоит и какие сроки</span><span class="only-reg"> и отмечаете согласие внизу</span>.</li>
         <li><b>Анкета</b>Заполняете анкету: контакты, роль, объём, доставка, согласия.</li>
         <li><b>Одобрение</b>Мы рассматриваем заявку в течение 3 дней.</li>
         <li><b>Папка и канал</b>На почту приходит личная папка, ссылка на канал участников и на бота.</li>
@@ -648,7 +654,15 @@ body.is-reg .only-std{display:none!important}
       <div class="read"><button type="button" aria-pressed="false">Прочитано</button></div>
     </section>
 
-    <section class="final" id="agree" aria-labelledby="agreeH">
+    <section class="final only-std" id="apply" aria-labelledby="applyH">
+      <span class="bracket" style="color:inherit;opacity:.7">анкета</span>
+      <h2 id="applyH">Подать заявку</h2>
+      <p class="muted">В анкете семь отдельных согласий: с правилами, обработкой персональных данных, публикацией данных, лицензией на материалы, записью голоса и видео, портретом от нейросети и порядком оплаты. Отмечать разделы «Прочитано» не обязательно, это закладки для вас.</p>
+      <a class="cta" id="applyBtn2" href="#" target="_blank" rel="noopener">Заполнить анкету</a>
+      <p class="muted" id="applyMissing" hidden>Анкета откроется здесь после запуска набора. Пока можно написать в Telegram: <a data-k="contactMain" href="https://t.me/yuliyakobyzeva" target="_blank" rel="noopener">@yuliyakobyzeva</a>.</p>
+    </section>
+
+    <section class="final only-reg" id="agree" aria-labelledby="agreeH">
       <span class="bracket" style="color:inherit;opacity:.7">последний шаг</span>
       <h2 id="agreeH">Я изучил(а) правила</h2>
       <p id="agreeHint" class="muted">Нажмите «Прочитано» под каждым разделом — тогда галочка станет доступна.</p>
@@ -668,6 +682,7 @@ body.is-reg .only-std{display:none!important}
       <div class="count"><span id="doneN">0</span> / <span id="totalN">12</span></div>
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     </div>
+    <a class="side-apply only-std" id="applyBtn3" href="#" target="_blank" rel="noopener">Подать заявку</a>
     <ul class="toc" id="toc"></ul>
   </aside>
 </div>
@@ -838,6 +853,17 @@ function boot(C){
     li.innerHTML = '<time datetime="'+d[0]+'">'+(past?'':(from?'с ':'до '))+dd+'</time><div><b>'+d[1]+'</b>'+(li.className==='next'?'<span class="next-tag">ближайший</span>':'')+'<br><span class="muted">'+d[2]+'</span></div>';
     tl.appendChild(li);
   });
+
+  // анкета доступна сразу: кнопки в шапке, сбоку и в конце ведут в форму
+  (function(){ var url = C.formUrl || '';
+    ['#applyBtn','#applyBtn2','#applyBtn3'].forEach(function(q){ var a = $(q); if (!a) return;
+      if (url) { a.href = url; } else if (q === '#applyBtn') { a.href = '#apply'; a.removeAttribute('target'); } else { a.hidden = true; } });
+    if (!url && $('#applyMissing')) $('#applyMissing').hidden = false;
+    var d0 = (C.deadlines||[])[0], el = $('#applyTill');
+    if (d0 && el) { var dt = new Date(d0[0]+'T23:59:59'); if (dt >= new Date()) {
+      var mon = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
+      el.textContent = 'Анкета до ' + dt.getDate() + ' ' + mon[dt.getMonth()]; el.hidden = false; } }
+  })();
 
   // прочтение разделов
   var secs = $$('[data-sec]'), toc = $('#toc');
