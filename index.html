@@ -614,6 +614,16 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
 .shelf{padding-bottom:200px}
 .shelf::after{height:220px;background:linear-gradient(180deg,color-mix(in srgb,var(--paper) 0%,transparent) 0%,color-mix(in srgb,var(--paper) 4%,transparent) 14%,color-mix(in srgb,var(--paper) 12%,transparent) 28%,color-mix(in srgb,var(--paper) 27%,transparent) 44%,color-mix(in srgb,var(--paper) 50%,transparent) 60%,color-mix(in srgb,var(--paper) 76%,transparent) 76%,color-mix(in srgb,var(--paper) 94%,transparent) 90%,var(--paper) 100%)}
 .shelf{margin-bottom:-1px}
+/* ветка входит из-за края экрана, а не обрывается внизу */
+.hero-bird{--bw:min(440px,34vw);width:var(--bw);left:calc((100% - 100vw)/2 - var(--bw)*.085);bottom:96px}
+.hero{padding-bottom:440px}
+@media (max-width:900px){
+  .hero-bird{--bw:min(330px,84vw);width:var(--bw);left:auto;right:calc(var(--bw)*-.085 - 16px);bottom:84px;transform:scaleX(-1)}
+  .hero{padding-bottom:340px}
+}
+/* снег гаснет к границе блоков и мягко появляется в следующем */
+.cover .snow{-webkit-mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 94%);mask-image:linear-gradient(180deg,#000 0%,#000 62%,transparent 94%)}
+.shelf .snow{-webkit-mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 70%,transparent 96%);mask-image:linear-gradient(180deg,transparent 0%,#000 26%,#000 70%,transparent 96%)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
