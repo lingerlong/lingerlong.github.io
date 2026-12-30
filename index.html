@@ -360,7 +360,7 @@ a{text-decoration-color:currentColor;text-decoration-thickness:1px}
 .mini-album:nth-child(even){transform:rotate(3deg)}
 .mini-album.is-new{animation:albumIn .45s cubic-bezier(.2,1.4,.4,1);outline:2px solid var(--yellow);outline-offset:1px}
 @keyframes albumIn{from{transform:translateY(-18px) rotate(12deg) scale(.6);opacity:0}}
-.mini-page{flex:none;width:44px;height:62px;margin-right:-8px;border-radius:2px;overflow:hidden;box-shadow:0 5px 12px rgba(0,0,0,.4);transform:rotate(-3deg);animation:pageIn .3s ease-out}
+.mini-page{flex:none;width:52px;height:73px;margin-right:-8px;border-radius:2px;overflow:hidden;background:#FFF6E3 center/cover;border:2px solid #fff;box-shadow:0 5px 12px rgba(0,0,0,.4);transform:rotate(-3deg);animation:pageIn .3s ease-out}
 .mini-page:nth-child(even){transform:rotate(2.5deg) translateY(-3px)}
 .mini-page svg{display:block;width:100%;height:100%}
 @keyframes pageIn{from{opacity:0;transform:translateY(10px)}}
@@ -479,8 +479,8 @@ body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;op
 .cover .apply-till{border-color:var(--navy);color:var(--navy);background:rgba(255,255,255,.45)}
 .cover .lede-next{color:rgba(30,42,87,.74)}
 .cover .lede-next a{color:var(--navy)}
-.hero{padding-bottom:190px}
-.hero-bird{position:absolute;left:-30px;bottom:-40px;width:min(300px,27vw);will-change:transform,opacity;height:auto;z-index:0;pointer-events:none;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 70% 72% at 42% 56%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 72% at 42% 56%,#000 55%,transparent 100%)}
+.hero{padding-bottom:250px}
+.hero-bird{position:absolute;left:-10px;bottom:-24px;width:min(400px,32vw);height:auto;z-index:0;pointer-events:none;will-change:transform,opacity}
 .hero{position:relative;z-index:1}
 .glass{background:rgba(30,42,87,.86);border-color:rgba(255,255,255,.4);box-shadow:0 24px 60px rgba(30,42,87,.35)}
 .fan img{animation:floaty 7s ease-in-out infinite}
@@ -492,7 +492,9 @@ body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;op
 #stampPrice.pop{animation:pricePop .28s ease-out}
 @keyframes pricePop{from{scale:.92;opacity:.5}}
 .snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
-.snow i{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 6px rgba(255,255,255,.9);animation:snowfall linear infinite}
+.snow i{position:absolute;top:-12px;width:4px!important;height:4px!important;border-radius:50%;background:#fff;opacity:.75;filter:blur(.6px);animation:snowfall linear infinite}
+.snow i:nth-child(3n){width:2.5px!important;height:2.5px!important;opacity:.6}
+.snow i:nth-child(4n+1){width:5px!important;height:5px!important;filter:blur(1.4px);opacity:.55}
 .snow i:nth-child(1){left:4%;animation-duration:13s;animation-delay:-2s}.snow i:nth-child(2){left:11%;width:4px;height:4px;animation-duration:17s;animation-delay:-9s}
 .snow i:nth-child(3){left:19%;animation-duration:15s;animation-delay:-5s}.snow i:nth-child(4){left:27%;width:3px;height:3px;animation-duration:20s;animation-delay:-13s}
 .snow i:nth-child(5){left:34%;width:5px;height:5px;animation-duration:14s;animation-delay:-7s}.snow i:nth-child(6){left:42%;animation-duration:18s;animation-delay:-1s}
@@ -518,8 +520,8 @@ body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;op
 .rules-head h2{color:var(--ink)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sheet.acc:nth-of-type(4n) .sec-btn::before{background:#EEF3FA;color:#1E2A57}}
 @media (max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr);padding-bottom:170px}
-  .hero-bird{left:auto;right:-30px;bottom:-30px;width:min(300px,74vw);transform:scaleX(-1)}
+  .hero{grid-template-columns:minmax(0,1fr);padding-bottom:236px}
+  .hero-bird{left:auto;right:-6px;bottom:-14px;width:min(280px,70vw);transform:scaleX(-1)}
 }
 @media (max-width:420px){.cover .apply-till{border:0;padding:0;background:none;text-align:left}}
 </style>
@@ -530,7 +532,7 @@ body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;op
 <header class="cover">
   <div class="wrap">
     <div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <img class="hero-bird" src="hero-bird.jpg" alt="" width="720" height="656">
+    <img class="hero-bird" src="hero-bird.png" alt="" width="710" height="637">
     <div class="hero">
       <div class="hero-txt">
         <div class="mast" aria-label="Linger long"><span class="slab">LINGER</span><span class="script">long</span></div>
@@ -1066,14 +1068,8 @@ function boot(C){
   if (C.payGuideUrl && $('#payGuideImg')) { $('#payGuideImg').src = C.payGuideUrl; $('#payGuideLink').href = C.payGuideUrl; }
   // цена в шапке: счётчик страниц считает сумму сразу
   var hcN = 1, hcX = 0;
-  // мини-страницы: портрет с рассказом, стихи с QR, работа на всю страницу, интервью, фото с подписью
-  var PG = (function(){ var o = '<svg viewBox="0 0 40 56" aria-hidden="true"><rect width="40" height="56" fill="#FFF6E3"/>', c = '</svg>', L = function(x,y,w){ return '<rect x="'+x+'" y="'+y+'" width="'+w+'" height="1.6" rx=".8" fill="#232F5C" opacity=".45"/>'; };
-    return [
-      o + '<rect x="5" y="5" width="14" height="18" fill="#EDA98A"/><circle cx="12" cy="12" r="3.4" fill="#FFF6E3"/><path d="M6 23c0-5 12-5 12 0z" fill="#FFF6E3"/><rect x="22" y="6" width="13" height="3" fill="#232F5C"/>' + L(22,12,13)+L(22,15.5,11)+L(22,19,13)+L(5,28,30)+L(5,31.5,30)+L(5,35,26)+L(5,38.5,30)+L(5,42,22)+L(5,45.5,28) + c,
-      o + '<rect x="9" y="6" width="22" height="3" fill="#E8336E"/>' + L(11,14,18)+L(13,17.5,14)+L(11,21,18)+L(14,24.5,12)+L(11,30,18)+L(13,33.5,14)+L(11,37,18) + '<rect x="27" y="43" width="8" height="8" fill="#232F5C"/><rect x="29" y="45" width="2" height="2" fill="#FFF6E3"/><rect x="32" y="48" width="1.6" height="1.6" fill="#FFF6E3"/>' + c,
-      o + '<rect width="40" height="40" fill="#7FC4CF"/><path d="M0 40l11-15 8 9 7-6 14 12z" fill="#232F5C" opacity=".75"/><circle cx="30" cy="10" r="4" fill="#F6CF63"/><rect x="5" y="44" width="16" height="3" fill="#232F5C"/>' + L(5,50,24) + c,
-      o + '<rect x="5" y="5" width="20" height="3" fill="#232F5C"/><rect x="5" y="12" width="2.4" height="2.4" rx="1.2" fill="#E8336E"/>' + L(10,12.4,25)+L(10,16,21) + '<rect x="5" y="22" width="2.4" height="2.4" rx="1.2" fill="#E8336E"/>' + L(10,22.4,25)+L(10,26,18) + '<rect x="5" y="32" width="2.4" height="2.4" rx="1.2" fill="#E8336E"/>' + L(10,32.4,25)+L(10,36,23) + '<rect x="24" y="41" width="11" height="10" fill="#B9E2A6"/>' + L(5,43,15)+L(5,46.5,12) + c,
-      o + '<rect x="5" y="5" width="30" height="20" fill="#5B3E8C"/><circle cx="20" cy="15" r="5" fill="#F6CF63" opacity=".9"/><rect x="5" y="29" width="12" height="14" fill="#EDA98A"/><rect x="20" y="29" width="15" height="3" fill="#232F5C"/>' + L(20,35,15)+L(20,38.5,12)+L(5,47,30)+L(5,50.5,22) + c ]; })();
+  // мини-страницы в расчёте: уменьшенные настоящие страницы альбомов
+  var PG = ['mini-1.jpg','mini-2.jpg','mini-3.jpg','mini-4.jpg','mini-5.jpg'];
   function pl(n, a, b, c){ var m = n % 10, h = n % 100; return (m === 1 && h !== 11) ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14)) ? b : c; }
   function setStamp(){
     var r = price(hcN, hcX), note = $('#stampNote'), copies = r.copies + hcX;
@@ -1086,7 +1082,7 @@ function boot(C){
     var two = hcN >= C.pagesForTwoCopies, k, h = '<div class="g-vis"><div class="g-col"><div class="g-pics">';
     for (k = 0; k < copies; k++) h += '<i class="mini-album' + (two && k === 1 ? ' is-new' : '') + '"></i>';
     h += '</div><p><b>' + copies + '</b> ' + pl(copies,'альбом','альбома','альбомов') + '<span>' + copies + ' × ' + C.priceCopy + ' = ' + (copies*C.priceCopy) + ' BYN</span></p></div><div class="g-col"><div class="g-pics">';
-    for (k = 0; k < hcN; k++) h += '<i class="mini-page">' + PG[k % PG.length] + '</i>';
+    for (k = 0; k < hcN; k++) h += '<i class="mini-page" style="background-image:url(' + PG[k % PG.length] + ')"></i>';
     h += '</div><p><b>' + hcN + '</b> ' + pl(hcN,'ваша страница','ваши страницы','ваших страниц') + '<span>' + hcN + ' × ' + C.pricePage + ' = ' + r.pagesSum + ' BYN</span></p></div></div>';
     if (two) h += '<p class="g-note">' + C.pagesForTwoCopies + ' страницы и больше: альбомов минимум два</p>';
     if (hcX >= 4) h += '<p class="g-del">Нужно больше альбомов? Укажите число в анкете.</p>';
