@@ -488,18 +488,10 @@ html{overflow-x:clip}
 .hero{padding-bottom:330px}
 .hero-bird{position:absolute;left:-10px;bottom:-28px;width:min(500px,38vw);aspect-ratio:710/637;z-index:0;pointer-events:none;will-change:transform,opacity}
 .hb-branch{position:absolute;inset:0;width:100%;height:100%;transform-origin:14% 100%;animation:branchSway 6s ease-in-out infinite}
-.hb-body{position:absolute;left:49.58%;top:20.88%;width:24.08%;height:auto;transform-origin:50% 92%;animation:birdLife 16s ease-in-out infinite}
+.hb-body{position:absolute;left:49.58%;top:20.88%;width:24.08%;height:auto;transform-origin:50% 92%;transition:transform 1.1s cubic-bezier(.5,0,.3,1),opacity .5s .6s}
+.hb-body.gone{transform:translate(300%,-280%) scale(.5) rotate(-16deg);opacity:0}
 @keyframes branchSway{0%,100%{rotate:0deg}50%{rotate:.7deg}}
-@keyframes birdLife{
-  0%,8%{transform:none;opacity:1}
-  10%{transform:translateY(-2px) rotate(-3deg)}12%{transform:none}
-  20%{transform:scaleX(1)}21.5%{transform:scaleX(-1)}33%{transform:scaleX(-1)}34.5%{transform:scaleX(1)}
-  40%{transform:rotate(0)}42%{transform:rotate(9deg) translateY(1px)}44%{transform:rotate(5deg)}46%{transform:rotate(10deg) translateY(1px)}49%{transform:none}
-  58%{transform:translateY(0)}59.5%{transform:translateY(-5px)}61%{transform:translateY(0)}
-  68%{transform:none;opacity:1}70%{transform:translateY(4px) scale(1.03,.94)}
-  78%{transform:translate(260%,-230%) scale(.55) rotate(-14deg);opacity:1}80%{transform:translate(330%,-290%) scale(.45) rotate(-14deg);opacity:0}
-  88%{transform:translate(-320%,-240%) scale(.5) rotate(12deg);opacity:0}89%{opacity:1}
-  97%{transform:translate(0,-6px) scale(1.02)}98.5%{transform:translateY(3px) scale(1.03,.95)}100%{transform:none;opacity:1}}
+
 .hero{position:relative;z-index:1}
 .glass{background:rgba(30,42,87,.86);border-color:rgba(255,255,255,.4);box-shadow:0 24px 60px rgba(30,42,87,.35)}
 .fan img{animation:floaty 7s ease-in-out infinite}
@@ -561,6 +553,18 @@ html{overflow-x:clip}
 .cover .lede-next a::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-radius:4px;background:radial-gradient(circle,transparent 2.5px,currentColor 3px,currentColor 4.2px,transparent 4.7px)}
 .cover .lede-next a:hover,.cover .lede-next a:focus-visible{background:var(--navy);color:#fff}
 @media (max-width:420px){.cover .apply-till{display:block;text-align:center;border:1.5px solid var(--navy);border-radius:12px;padding:12px 14px 11px;background:rgba(255,255,255,.6);font-size:17px;font-weight:700;letter-spacing:.1em}}
+#apply{position:relative}
+.land-bird{position:absolute;right:clamp(18px,7%,70px);top:-73px;width:92px;height:auto;pointer-events:none;transform:translate(-340%,-260%) scale(.5) rotate(14deg);opacity:0;transition:transform 1.2s cubic-bezier(.3,.9,.4,1),opacity .4s}
+.land-bird.in{transform:none;opacity:1}
+@media (prefers-reduced-motion:reduce){.land-bird{transform:none;opacity:1}}
+@media (max-width:700px){#apply{margin-top:84px}.land-bird{width:80px;top:-64px}}
+.cover .apply-till,.cover .apply-till[id]{border:0;padding:0;background:none;border-radius:0;color:var(--navy);font:700 17px/1.2 var(--display);letter-spacing:.1em;text-transform:uppercase}
+.cover .apply-till::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--berry);margin-right:10px;vertical-align:1px}
+.cover .lede-next a{animation:btnBreath 3.2s ease-in-out infinite;animation-delay:-1.3s}
+.cover .lede-next a:hover{animation-play-state:paused}
+@media (max-width:420px){.cover .apply-till,.cover .apply-till[id]{display:block;text-align:center;border:0;padding:2px 0 0;background:none;font-size:17px}
+  .cover .lede-next{text-align:center;margin-left:auto;margin-right:auto}
+  .cover .lede-next a{margin-left:auto;margin-right:auto}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -960,6 +964,7 @@ html{overflow-x:clip}
     </section>
 
     <section class="final only-std" id="apply" aria-labelledby="applyH">
+      <img class="land-bird" src="bird-body.png" alt="" aria-hidden="true" width="171" height="188">
       <h2 id="applyH">Хотите в альбом?</h2>
       <p class="muted">Согласие с правилами вы отмечаете в самой анкете, без него она не отправится.</p>
       <a class="btn-main" id="applyBtn2" href="#" target="_blank" rel="noopener">Подать заявку</a>
@@ -1213,15 +1218,15 @@ function boot(C){
       el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px'); g.style.opacity = '1'; });
       el.addEventListener('pointerleave', function(){ g.style.opacity = '0'; }); }); })();
 
-  // снегирь тает и чуть приподнимается, когда его уже увидели и листают дальше (без сдвига вбок: на телефонах он толкал страницу)
-  (function(){ var bird = $('.hero-bird'); if (!bird || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
-    var tick = false, mid = 0, wide = true;
-    function measure(){ var keep = bird.style.transform; bird.style.transform = ''; var r = bird.getBoundingClientRect(); bird.style.transform = keep;
-      mid = r.top + (window.scrollY || 0) + r.height * .5; wide = innerWidth > 900; place(); }
-    function place(){ tick = false; var y = Math.max(0, Math.min(1, ((window.scrollY || 0) + innerHeight * .45 - mid) / 380));
-      bird.style.transform = (wide ? 'translate(' + (-y * 220) + 'px,' + (-y * 50) + 'px)' : 'translateY(' + (-y * 40) + 'px) scaleX(-1)'); bird.style.opacity = String(1 - y); }
+  // снегирь: ветка остаётся, птица улетает при прокрутке вниз и садится у нижней кнопки «Подать заявку»
+  (function(){ var wrap = $('.hero-bird'), body = $('.hb-body'), land = $('.land-bird'); if (!wrap || !body) return;
+    var tick = false, mid = 0;
+    function measure(){ var r = wrap.getBoundingClientRect(); mid = r.top + (window.scrollY || 0) + r.height * .4; place(); }
+    function place(){ tick = false; body.classList.toggle('gone', (window.scrollY || 0) + innerHeight * .42 > mid); }
     window.addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(place); } }, {passive:true});
     window.addEventListener('orientationchange', function(){ setTimeout(measure, 300); }); window.addEventListener('load', measure); measure();
+    if (land && 'IntersectionObserver' in window) new IntersectionObserver(function(en){ en.forEach(function(e){ land.classList.toggle('in', e.isIntersecting); }); }, {threshold: .55}).observe($('#apply'));
+    else if (land) land.classList.add('in');
   })();
 
   // «Заглянуть внутрь»: несколько страниц альбома в окне
