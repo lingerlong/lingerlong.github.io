@@ -468,7 +468,8 @@ footer .wrap>div{min-width:0;line-height:1.5}
 :root{--paper:#F1F5FA;--sheet:#FFFFFF;--ink:#1E2A57;--ink-soft:#56618c;--navy:#1E2A57;--ice:#DBE4EE;--berry:#D4553F;--line:#1E2A5726}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#10172F;--sheet:#1A2344;--ink:#EEF3FA;--ink-soft:#B4BEDB;--line:#EEF3FA26}}
 :root[data-theme="dark"]{--paper:#10172F;--sheet:#1A2344;--ink:#EEF3FA;--ink-soft:#B4BEDB;--line:#EEF3FA26}
-body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+html{overflow-x:clip}
+.cover::after{content:"";position:absolute;inset:0;z-index:0;pointer-events:none;opacity:.06;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
 .cover{background:linear-gradient(180deg,#E4ECF4 0%,#DBE4EE 55%,#C9D6E6 100%);color:var(--navy);padding-bottom:0}
 .cover .wrap{z-index:1}
 .cover .mast .slab{color:var(--navy)}
@@ -1168,14 +1169,15 @@ function boot(C){
       el.textContent = 'Анкета до ' + dt.getDate() + ' ' + mon[dt.getMonth()]; el.hidden = false; } }
   })();
 
-  // снегирь на ветке уплывает за край, когда его уже увидели и листают дальше
-  (function(){ var bird = $('.hero-bird'); if (!bird || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return; var tick = false;
-    function place(){ tick = false; bird.style.transform = ''; bird.style.opacity = '1';
-      var flip = innerWidth <= 900 ? -1 : 1, r = bird.getBoundingClientRect(), start = innerHeight * .45;
-      var y = Math.max(0, Math.min(1, (start - (r.top + r.height * .5)) / 380));
-      bird.style.transform = 'translate(' + (-flip * y * 260) + 'px,' + (-y * 60) + 'px)' + (flip < 0 ? ' scaleX(-1)' : ''); bird.style.opacity = String(1 - y); }
+  // снегирь тает и чуть приподнимается, когда его уже увидели и листают дальше (без сдвига вбок: на телефонах он толкал страницу)
+  (function(){ var bird = $('.hero-bird'); if (!bird || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var tick = false, mid = 0, wide = true;
+    function measure(){ var keep = bird.style.transform; bird.style.transform = ''; var r = bird.getBoundingClientRect(); bird.style.transform = keep;
+      mid = r.top + (window.scrollY || 0) + r.height * .5; wide = innerWidth > 900; place(); }
+    function place(){ tick = false; var y = Math.max(0, Math.min(1, ((window.scrollY || 0) + innerHeight * .45 - mid) / 380));
+      bird.style.transform = (wide ? 'translate(' + (-y * 220) + 'px,' + (-y * 50) + 'px)' : 'translateY(' + (-y * 40) + 'px) scaleX(-1)'); bird.style.opacity = String(1 - y); }
     window.addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(place); } }, {passive:true});
-    window.addEventListener('resize', place); place();
+    window.addEventListener('orientationchange', function(){ setTimeout(measure, 300); }); window.addEventListener('load', measure); measure();
   })();
 
   // «Заглянуть внутрь»: несколько страниц альбома в окне
