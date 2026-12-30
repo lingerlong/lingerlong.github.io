@@ -334,7 +334,7 @@ a{text-decoration-color:currentColor;text-decoration-thickness:1px}
 .apply-till{display:inline-block;margin:0;font:500 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:11px 14px 10px;border:1.5px solid rgba(255,246,227,.55);border-radius:12px;background:transparent;color:var(--cream);transform:none}
 .cover .lede-next{margin:22px 0 0;font-size:15px;line-height:1.55;color:rgba(255,246,227,.72);max-width:32em}
 .cover .lede-next a{color:var(--cream);white-space:nowrap}
-.hero-art{position:relative;min-height:680px}
+.hero-art{position:relative;min-height:720px}
 .fan img{position:absolute;width:min(46%,250px);height:auto;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .fan img:nth-child(1){left:0;top:70px;transform:rotate(-9deg)}
 .fan img:nth-child(2){left:27%;top:6px;transform:rotate(-1deg)}
@@ -350,12 +350,19 @@ a{text-decoration-color:currentColor;text-decoration-thickness:1px}
 .stepper output{min-width:38px;text-align:center;font:700 26px/1 var(--display);font-variant-numeric:tabular-nums}
 .g-step+.g-step{margin-top:10px}
 .g-lines{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,246,227,.3);font-size:15.5px;line-height:1.4}
-.g-lines>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-variant-numeric:tabular-nums}
-.g-lines>div span:last-child{font-weight:700;white-space:nowrap}
-.glass .g-lines b{display:inline;font:inherit;font-weight:700;margin:0;color:var(--yellow)}
-.g-lines .g-del{color:rgba(255,246,227,.72)}
-.g-lines .g-del span:last-child{font-weight:400}
-.g-note{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--yellow);color:var(--navy);font-size:14.5px;font-weight:600}
+.g-vis{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.g-pics{display:flex;align-items:flex-end;min-height:66px;padding-left:2px}
+.g-col p{margin:8px 0 0;line-height:1.3}
+.glass .g-col b{display:inline;font:700 22px/1 var(--display);margin:0;color:var(--yellow)}
+.g-col span{display:block;font-size:13.5px;color:rgba(255,246,227,.72);font-variant-numeric:tabular-nums}
+.mini-album{flex:none;width:44px;height:62px;margin-right:-10px;border:2px solid #fff;border-radius:2px;background:linear-gradient(160deg,#9db7c9 0%,#dfe6ea 55%,#f4efe6 100%);box-shadow:0 5px 12px rgba(0,0,0,.4);display:flex;justify-content:center;padding-top:6px;transform:rotate(-4deg)}
+.mini-album:nth-child(even){transform:rotate(3deg)}
+.mini-album em{font:400 7.5px/1 var(--slab);font-style:normal;color:#fff;letter-spacing:.02em;text-shadow:0 1px 2px rgba(35,47,92,.5)}
+.mini-album.is-new{animation:albumIn .45s cubic-bezier(.2,1.4,.4,1);outline:2px solid var(--yellow);outline-offset:1px}
+@keyframes albumIn{from{transform:translateY(-18px) rotate(12deg) scale(.6);opacity:0}}
+.mini-page{flex:none;width:32px;height:45px;margin-right:5px;border-radius:2px;background:radial-gradient(circle at 50% 30%,#EDA98A 0 5px,transparent 5.5px),linear-gradient(#232F5C55,#232F5C55) 6px 26px/20px 2px no-repeat,linear-gradient(#232F5C55,#232F5C55) 6px 31px/20px 2px no-repeat,linear-gradient(#232F5C55,#232F5C55) 6px 36px/13px 2px no-repeat,#FFF6E3;box-shadow:0 4px 9px rgba(0,0,0,.35)}
+.glass .g-del{margin:10px 0 0;font-size:13.5px;color:rgba(255,246,227,.7)}
+.g-note{margin:12px 0 0;padding:8px 12px;border-radius:10px;background:var(--yellow);color:var(--navy);font-size:14.5px;font-weight:600}
 .glass small{display:block;font-size:14.5px;line-height:1.45;color:rgba(255,246,227,.82)}
 
 /* полка альбомов */
@@ -397,6 +404,8 @@ main{gap:0;counter-reset:sec}
 footer{border-top:0;background:var(--navy);color:var(--cream)}
 footer .muted,footer small{color:rgba(255,246,227,.7)}
 footer a{color:var(--cream)}
+footer .copy{display:none}
+footer .wrap>div{min-width:0;line-height:1.5}
 .regbar{box-shadow:none;border-radius:14px;background:var(--yellow);color:var(--navy);border:0}
 
 @media (max-width:900px){
@@ -798,7 +807,6 @@ footer a{color:var(--cream)}
         <li><b>Ваши права:</b> узнать, какие данные обрабатываются, исправить их, отозвать согласие и потребовать удаления — напишите в Telegram: <b class="nick"><a data-k="contactMain" href="https://t.me/yuliyakobyzeva" target="_blank" rel="noopener">@yuliyakobyzeva</a></b>. Отзыв согласия не затрагивает уже напечатанные экземпляры.</li>
         <li>Участники младше 18 лет — только с письменного согласия родителя или другого законного представителя. Форму согласия пришлём после заявки.</li>
       </ul>
-      <p class="muted">Раздел составлен в информационных целях и не является юридической консультацией.</p>
       <div class="read"><button type="button" aria-pressed="false">Прочитано</button></div>
     </section>
 
@@ -837,7 +845,7 @@ footer a{color:var(--cream)}
   <div class="wrap">
     <div>Организационные вопросы — в Telegram: <b><a data-k="contactMain" href="https://t.me/yuliyakobyzeva" target="_blank" rel="noopener">@yuliyakobyzeva</a></b> <button class="copy" type="button" data-copy="contactMain">копировать</button></div>
     <div>Фото, файлы, техника — в Telegram: <b><a data-k="contactTech" href="https://t.me/artiechoke" target="_blank" rel="noopener">@artiechoke</a></b> <button class="copy" type="button" data-copy="contactTech">копировать</button></div>
-    <div class="muted">Linger Long · Instagram <a data-k="instagram" href="https://www.instagram.com/lingerlong.art/" target="_blank" rel="noopener">@lingerlong.art</a> · правила v<span id="ver2"></span></div>
+    <div class="muted">Linger Long · Instagram <a data-k="instagram" href="https://www.instagram.com/lingerlong.art/" target="_blank" rel="noopener">@lingerlong.art</a></div>
     <div class="muted" id="unpLine" hidden><span data-opname>Медюхо Юлия Валерьевна</span> · УНП <span data-k="unp">EB0320039</span></div>
   </div>
 </footer>
@@ -956,17 +964,20 @@ function boot(C){
     note.hidden = true;
     $('#stampPrice').textContent = r.total + ' BYN'; $('#hcN').textContent = hcN; $('#hcC').textContent = copies;
     $('#hcMinus').disabled = hcN <= 1; $('#hcPlus').disabled = hcN >= C.maxPages;
-    $('#hcMinus2').disabled = hcX <= 0; $('#hcPlus2').disabled = hcX >= 8;
-    var h = '<div><span><b>' + copies + '</b> ' + pl(copies,'альбом','альбома','альбомов') + ' × ' + C.priceCopy + '</span><span>' + (copies*C.priceCopy) + ' BYN</span></div>'
-          + '<div><span><b>' + hcN + '</b> ' + pl(hcN,'страница','страницы','страниц') + ' × ' + C.pricePage + '</span><span>' + r.pagesSum + ' BYN</span></div>';
-    if (C.deliveryEuropost) h += '<div class="g-del"><span>Доставка Европочтой, отдельно</span><span>+' + C.deliveryEuropost + ' BYN</span></div>';
-    if (hcN >= C.pagesForTwoCopies) h += '<p class="g-note">От ' + C.pagesForTwoCopies + ' страниц альбомов минимум два.</p>';
+    $('#hcMinus2').disabled = hcX <= 0; $('#hcPlus2').disabled = hcX >= 4;
+    var two = hcN >= C.pagesForTwoCopies, k, h = '<div class="g-vis"><div class="g-col"><div class="g-pics">';
+    for (k = 0; k < copies; k++) h += '<i class="mini-album' + (two && k === 1 ? ' is-new' : '') + '"><em>LINGER</em></i>';
+    h += '</div><p><b>' + copies + '</b> ' + pl(copies,'альбом','альбома','альбомов') + '<span>' + copies + ' × ' + C.priceCopy + ' = ' + (copies*C.priceCopy) + ' BYN</span></p></div><div class="g-col"><div class="g-pics">';
+    for (k = 0; k < hcN; k++) h += '<i class="mini-page"></i>';
+    h += '</div><p><b>' + hcN + '</b> ' + pl(hcN,'ваша страница','ваши страницы','ваших страниц') + '<span>' + hcN + ' × ' + C.pricePage + ' = ' + r.pagesSum + ' BYN</span></p></div></div>';
+    if (two) h += '<p class="g-note">' + C.pagesForTwoCopies + ' страницы и больше: альбомов минимум два</p>';
+    if (C.deliveryEuropost) h += '<p class="g-del">Доставка Европочтой отдельно: +' + C.deliveryEuropost + ' BYN</p>';
     $('#hcSum').innerHTML = h;
   }
   $('#hcMinus').addEventListener('click', function(){ if (hcN > 1) { hcN--; setStamp(); } });
   $('#hcPlus').addEventListener('click', function(){ if (hcN < C.maxPages) { hcN++; setStamp(); } });
   $('#hcMinus2').addEventListener('click', function(){ if (hcX > 0) { hcX--; setStamp(); } });
-  $('#hcPlus2').addEventListener('click', function(){ if (hcX < 8) { hcX++; setStamp(); } });
+  $('#hcPlus2').addEventListener('click', function(){ if (hcX < 4) { hcX++; setStamp(); } });
   setStamp();
   document.title = 'Linger Long · Правила для участников · ' + C.issue;
   $('#regTotal').textContent = $('#regTotal2').textContent = ((C.priceRegular||C.priceCopy) + (C.deliveryEuropost||0)) + ' BYN';
