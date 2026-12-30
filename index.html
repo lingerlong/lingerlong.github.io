@@ -380,8 +380,19 @@ a{text-decoration-color:currentColor;text-decoration-thickness:1px}
 .peek-btn{flex:none;position:relative;padding:0;border:0;background:none;cursor:pointer;scroll-snap-align:center;transform:rotate(-1.6deg)}
 .peek-btn:nth-child(even){transform:rotate(1.4deg) translateY(8px)}
 .shelf-row .peek-btn img{display:block;transform:none}
-.peek-btn span{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;font:700 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:10px 14px 9px;border-radius:12px;background:var(--navy);color:var(--yellow);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.peek-btn span{position:absolute;left:50%;top:-16px;transform:translateX(-50%);white-space:nowrap;font:700 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:10px 14px 9px;border-radius:12px;background:var(--navy);color:var(--yellow);box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .peek-btn:hover span,.peek-btn:focus-visible span{background:var(--yellow);color:var(--navy)}
+.shelf-row{padding-top:38px}
+.book-wrap{padding:6px 0 10px}
+.book-head{display:flex;flex-wrap:wrap;gap:8px 24px;align-items:baseline;justify-content:space-between;margin-bottom:14px}
+.book-head p{margin:0;font-size:16px}
+.book-head .linkbtn{font:700 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;color:var(--navy)}
+.book-stage{max-width:1000px;margin:0 auto;padding:0 12px;filter:drop-shadow(0 18px 30px rgba(35,47,92,.35))}
+.book-stage .pg{background:#FFF6E3;overflow:hidden}
+.book-stage .pg img{display:block;width:100%;height:100%;object-fit:cover}
+.pg-text{display:flex;flex-direction:column;justify-content:center;gap:14px;height:100%;padding:12%;color:#232F5C;font:400 clamp(15px,2.2vw,20px)/1.45 var(--serif)}
+.pg-text b{font:700 clamp(22px,3.4vw,34px)/1.05 var(--display);text-transform:uppercase}
+.pg-back{background:#232F5C;display:flex;align-items:center;justify-content:center;height:100%;color:#FFF6E3;font:400 clamp(26px,4vw,44px)/1 var(--slab)}
 #peek{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:hidden}
 #peek::backdrop{background:rgba(20,26,52,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
 #peek[open]{display:flex;flex-direction:column;justify-content:center}
@@ -445,16 +456,81 @@ footer .wrap>div{min-width:0;line-height:1.5}
 @media (max-width:420px){
   .btn-main{display:block;text-align:center}
   .hero-act{flex-direction:column;align-items:stretch}
-  .apply-till{border:0;padding:0;text-align:left;color:rgba(255,246,227,.85)}
+  .apply-till,.cover .apply-till{border:0;padding:0;text-align:left;background:none;color:var(--navy)}
   .sec-btn{gap:12px}
   .sec-btn::before{width:36px;height:36px;font-size:17px}
 }
+
+/* ===== оформление 4.0 «Сидзима»: зимний воздух обложки со снегирём ===== */
+:root{--paper:#F1F5FA;--sheet:#FFFFFF;--ink:#1E2A57;--ink-soft:#56618c;--navy:#1E2A57;--ice:#DBE4EE;--berry:#D4553F;--line:#1E2A5726}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#10172F;--sheet:#1A2344;--ink:#EEF3FA;--ink-soft:#B4BEDB;--line:#EEF3FA26}}
+:root[data-theme="dark"]{--paper:#10172F;--sheet:#1A2344;--ink:#EEF3FA;--ink-soft:#B4BEDB;--line:#EEF3FA26}
+body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;opacity:.07;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cover{background:linear-gradient(180deg,#E4ECF4 0%,#DBE4EE 55%,#C9D6E6 100%);color:var(--navy);padding-bottom:0}
+.cover .wrap{z-index:1}
+.cover .mast .slab{color:var(--navy)}
+.cover .mast .script{color:var(--berry)}
+.cover .handle{color:rgba(30,42,87,.62)}
+.cover h1{color:var(--navy)}
+.cover .lede{color:var(--navy)}
+.cover .btn-main{background:var(--berry);color:#fff;font-size:20px;padding:21px 36px 20px;box-shadow:0 6px 0 #9E3A29}
+.cover .btn-main:hover{box-shadow:0 8px 0 #9E3A29}
+.cover .btn-main:active{box-shadow:0 3px 0 #9E3A29}
+.cover .apply-till{border-color:var(--navy);color:var(--navy);background:rgba(255,255,255,.45)}
+.cover .lede-next{color:rgba(30,42,87,.74)}
+.cover .lede-next a{color:var(--navy)}
+.hero{padding-bottom:190px}
+.hero-bird{position:absolute;left:-30px;bottom:-40px;width:min(300px,27vw);will-change:transform,opacity;height:auto;z-index:0;pointer-events:none;mix-blend-mode:multiply;-webkit-mask-image:radial-gradient(ellipse 70% 72% at 42% 56%,#000 55%,transparent 100%);mask-image:radial-gradient(ellipse 70% 72% at 42% 56%,#000 55%,transparent 100%)}
+.hero{position:relative;z-index:1}
+.glass{background:rgba(30,42,87,.86);border-color:rgba(255,255,255,.4);box-shadow:0 24px 60px rgba(30,42,87,.35)}
+.fan img{animation:floaty 7s ease-in-out infinite}
+.fan img:nth-child(2){animation-delay:-2.3s}
+.fan img:nth-child(3){animation-delay:-4.6s}
+@keyframes floaty{50%{translate:0 -7px}}
+.hero-txt,.hero-art,.g-col{min-width:0}
+.g-vis{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+#stampPrice.pop{animation:pricePop .28s ease-out}
+@keyframes pricePop{from{scale:.92;opacity:.5}}
+.snow{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}
+.snow i{position:absolute;top:-12px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.9;box-shadow:0 0 6px rgba(255,255,255,.9);animation:snowfall linear infinite}
+.snow i:nth-child(1){left:4%;animation-duration:13s;animation-delay:-2s}.snow i:nth-child(2){left:11%;width:4px;height:4px;animation-duration:17s;animation-delay:-9s}
+.snow i:nth-child(3){left:19%;animation-duration:15s;animation-delay:-5s}.snow i:nth-child(4){left:27%;width:3px;height:3px;animation-duration:20s;animation-delay:-13s}
+.snow i:nth-child(5){left:34%;width:5px;height:5px;animation-duration:14s;animation-delay:-7s}.snow i:nth-child(6){left:42%;animation-duration:18s;animation-delay:-1s}
+.snow i:nth-child(7){left:49%;width:4px;height:4px;animation-duration:16s;animation-delay:-11s}.snow i:nth-child(8){left:57%;animation-duration:21s;animation-delay:-4s}
+.snow i:nth-child(9){left:64%;width:3px;height:3px;animation-duration:15s;animation-delay:-8s}.snow i:nth-child(10){left:71%;animation-duration:19s;animation-delay:-15s}
+.snow i:nth-child(11){left:78%;width:5px;height:5px;animation-duration:14s;animation-delay:-3s}.snow i:nth-child(12){left:85%;width:4px;height:4px;animation-duration:22s;animation-delay:-10s}
+.snow i:nth-child(13){left:91%;animation-duration:16s;animation-delay:-6s}.snow i:nth-child(14){left:97%;width:3px;height:3px;animation-duration:18s;animation-delay:-12s}
+@keyframes snowfall{to{transform:translate(28px,820px)}}
+.shelf{background:var(--navy);color:#EEF3FA;position:relative}
+.shelf h2{color:#FFF6E3}
+.shelf-row{scrollbar-color:#FFF6E3 transparent}
+.shelf-row img{box-shadow:0 14px 30px rgba(0,0,0,.45)}
+.peek-btn span{background:var(--berry);color:#fff}
+.peek-btn:hover span,.peek-btn:focus-visible span{background:#FFF6E3;color:var(--navy)}
+.book-head .linkbtn{color:#F6CF63}
+.book-stage{filter:drop-shadow(0 18px 30px rgba(0,0,0,.5))}
+.sheet.acc.open .sec-body{animation:secIn .28s ease-out}
+@keyframes secIn{from{opacity:0;transform:translateY(-6px)}}
+.sec-btn::before{background:var(--ice);color:var(--navy)}
+.sheet.acc:nth-of-type(4n+2) .sec-btn::before{background:var(--berry);color:#fff}
+.sheet.acc:nth-of-type(4n+3) .sec-btn::before{background:#F6CF63}
+.sheet.acc:nth-of-type(4n) .sec-btn::before{background:var(--navy);color:#FFF6E3}
+.rules-head h2{color:var(--ink)}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sheet.acc:nth-of-type(4n) .sec-btn::before{background:#EEF3FA;color:#1E2A57}}
+@media (max-width:900px){
+  .hero{grid-template-columns:minmax(0,1fr);padding-bottom:170px}
+  .hero-bird{left:auto;right:-30px;bottom:-30px;width:min(300px,74vw);transform:scaleX(-1)}
+}
+@media (max-width:420px){.cover .apply-till{border:0;padding:0;background:none;text-align:left}}
 </style>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
 <body>
 
 <header class="cover">
   <div class="wrap">
+    <div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <img class="hero-bird" src="hero-bird.jpg" alt="" width="720" height="656">
     <div class="hero">
       <div class="hero-txt">
         <div class="mast" aria-label="Linger long"><span class="slab">LINGER</span><span class="script">long</span></div>
@@ -506,7 +582,14 @@ footer .wrap>div{min-width:0;line-height:1.5}
     <h2 id="shelfH">Альбомы, которые мы напечатали</h2>
     <p>У каждого своя тема и свои люди. «Сидзима» будет следующим.</p>
   </div>
-  <div class="shelf-row" tabindex="0" aria-label="Обложки прошлых альбомов"><button type="button" class="peek-btn" data-peek="8" data-n="5"><img src="cover-8.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Гнездо»"><span>Заглянуть внутрь</span></button><img src="cover-7.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Прощай, былое»"><img src="cover-6.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пронзительно»"><img src="cover-5.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Грозы и грёзы»"><img src="cover-4.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Начало»"><button type="button" class="peek-btn" data-peek="3" data-n="4"><img src="cover-3.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Rolling Stone»"><span>Заглянуть внутрь</span></button><img src="cover-2.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Slow Art»"><img src="cover-1.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пробуждение»"></div>
+  <div class="shelf-row" tabindex="0" aria-label="Обложки прошлых альбомов"><button type="button" class="peek-btn" data-peek="8" data-n="5"><img src="cover-8.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Гнездо»"><span>Полистать</span></button><img src="cover-7.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Прощай, былое»"><img src="cover-6.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пронзительно»"><img src="cover-5.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Грозы и грёзы»"><img src="cover-4.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Начало»"><button type="button" class="peek-btn" data-peek="3" data-n="4"><img src="cover-3.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Rolling Stone»"><span>Полистать</span></button><img src="cover-2.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Slow Art»"><img src="cover-1.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пробуждение»"></div>
+  <div class="book-wrap" id="bookWrap" hidden>
+    <div class="wrap book-head">
+      <p>Это несколько страниц альбома, не подряд. Листайте пальцем или тяните страницу за уголок.</p>
+      <button type="button" class="linkbtn" id="bookClose">Закрыть альбом</button>
+    </div>
+    <div class="book-stage" id="bookStage"></div>
+  </div>
 </section>
 
 <dialog id="peek" aria-label="Страницы альбома">
@@ -1008,8 +1091,14 @@ function boot(C){
     if (two) h += '<p class="g-note">' + C.pagesForTwoCopies + ' страницы и больше: альбомов минимум два</p>';
     if (hcX >= 4) h += '<p class="g-del">Нужно больше альбомов? Укажите число в анкете.</p>';
     if (C.deliveryEuropost) h += '<p class="g-del">Доставка Европочтой отдельно: +' + C.deliveryEuropost + ' BYN</p>';
-    $('#hcSum').innerHTML = h;
+    $('#hcSum').innerHTML = h; fitPics();
+    var sp = $('#stampPrice'); sp.classList.remove('pop'); void sp.offsetWidth; sp.classList.add('pop');
   }
+  function fitPics(){ $$('#hcSum .g-pics').forEach(function(box){ var it = box.children, n = it.length; if (!n) return;
+      var w = it[0].offsetWidth, base = it[0].className.indexOf('mini-album') >= 0 ? -14 : -8, room = box.clientWidth - 16;
+      var gap = n > 1 ? Math.min(base, (room - w * n) / (n - 1)) : 0;
+      for (var i = 0; i < n; i++) it[i].style.marginRight = (i < n - 1 ? gap : 0) + 'px'; }); }
+  window.addEventListener('resize', fitPics);
   $('#hcMinus').addEventListener('click', function(){ if (hcN > 1) { hcN--; setStamp(); } });
   $('#hcPlus').addEventListener('click', function(){ if (hcN < C.maxPages) { hcN++; setStamp(); } });
   $('#hcMinus2').addEventListener('click', function(){ if (hcX > 0) { hcX--; setStamp(); } });
@@ -1077,10 +1166,34 @@ function boot(C){
       el.textContent = 'Анкета до ' + dt.getDate() + ' ' + mon[dt.getMonth()]; el.hidden = false; } }
   })();
 
+  // снегирь на ветке уплывает за край, когда страницу листают вниз
+  (function(){ var bird = $('.hero-bird'); if (!bird || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return; var tick = false;
+    window.addEventListener('scroll', function(){ if (tick) return; tick = true; requestAnimationFrame(function(){ tick = false;
+      var y = Math.min(window.scrollY || 0, 700), flip = innerWidth <= 900 ? -1 : 1;
+      bird.style.transform = 'translate(' + (-flip * y * .5) + 'px,' + (-y * .12) + 'px)' + (flip < 0 ? ' scaleX(-1)' : ''); bird.style.opacity = String(Math.max(0, 1 - y / 520)); }); }, {passive:true});
+  })();
+
   // «Заглянуть внутрь»: несколько страниц альбома в окне
   (function(){ var dlg = $('#peek'); if (!dlg || !dlg.showModal) { $$('.peek-btn span').forEach(function(e){ e.hidden = true; }); return; }
-    $$('.peek-btn').forEach(function(b){ b.addEventListener('click', function(){ var row = $('.peek-row', dlg), k = b.getAttribute('data-peek'), n = +b.getAttribute('data-n'), h = '';
-      for (var i = 1; i <= n; i++) h += '<img src="peek-' + k + '-' + i + '.jpg" alt="Страница альбома, ' + i + ' из ' + n + '">';
+    var flip = null;
+    function closeBook(){ try { if (flip) flip.destroy(); } catch(e){} flip = null; $('#bookStage').innerHTML = ''; $('#bookWrap').hidden = true; }
+    $('#bookClose').addEventListener('click', closeBook);
+    $$('.peek-btn').forEach(function(b){ b.addEventListener('click', function(){ var k = b.getAttribute('data-peek'), n = +b.getAttribute('data-n'), i, h = '';
+      if (window.St && St.PageFlip) { // альбом раскрывается под лентой и листается, как бумажный
+        closeBook();
+        var book = document.createElement('div'), img = $('img', b);
+        h = '<div class="pg" data-density="hard"><img src="' + img.getAttribute('src') + '" alt="' + img.getAttribute('alt') + '"></div>';
+        for (i = 1; i <= n; i++) h += '<div class="pg"><img src="peek-' + k + '-' + i + '.jpg" alt="Страница альбома"></div>';
+        h += '<div class="pg"><div class="pg-text"><b>Это только несколько страниц</b><span>Целиком альбом получают его участники: на бумаге и в электронном виде.</span></div></div>';
+        if (n % 2 === 0) h += '<div class="pg"><div class="pg-text"><b>В каждом альбоме 52 страницы</b><span>Портреты, интервью, стихи, проза, фотографии и картины участников.</span></div></div>';
+        h += '<div class="pg" data-density="hard"><div class="pg-back">LINGER</div></div>';
+        book.innerHTML = h; $('#bookStage').appendChild(book); $('#bookWrap').hidden = false;
+        flip = new St.PageFlip(book, {width: 420, height: 592, size: 'stretch', minWidth: 250, maxWidth: 480, minHeight: 352, maxHeight: 677, showCover: true, usePortrait: true, mobileScrollSupport: true, maxShadowOpacity: .45, flippingTime: 800});
+        flip.loadFromHTML($$('.pg', book));
+        setTimeout(function(){ $('#bookWrap').scrollIntoView({block: 'center', behavior: 'smooth'}); try { flip.flipNext(); } catch(e){} }, 250);
+        return; }
+      var row = $('.peek-row', dlg);
+      for (i = 1; i <= n; i++) h += '<img src="peek-' + k + '-' + i + '.jpg" alt="Страница альбома, ' + i + ' из ' + n + '">';
       row.innerHTML = h; row.scrollLeft = 0; dlg.showModal(); }); });
     $('.peek-x', dlg).addEventListener('click', function(){ dlg.close(); });
     dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
