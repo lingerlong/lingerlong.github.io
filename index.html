@@ -337,9 +337,9 @@ a{text-decoration-color:currentColor;text-decoration-thickness:1px}
 .hero-art{position:relative;min-height:720px}
 .fan img{position:absolute;width:min(46%,250px);height:auto;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .fan img:nth-child(1){left:0;top:70px;transform:rotate(-9deg)}
-.fan img:nth-child(2){left:27%;top:6px;transform:rotate(-1deg)}
+.fan img:nth-child(2){left:27%;top:6px;transform:rotate(-1deg);z-index:2}
 .fan img:nth-child(3){right:0;top:60px;transform:rotate(8deg)}
-.glass{position:absolute;left:6%;right:6%;bottom:0;padding:22px 24px 20px;border-radius:22px;color:var(--cream);background:rgba(35,47,92,.46);border:1px solid rgba(255,246,227,.34);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.glass{position:absolute;z-index:3;left:6%;right:6%;bottom:0;padding:22px 24px 20px;border-radius:22px;color:var(--cream);background:rgba(35,47,92,.46);border:1px solid rgba(255,246,227,.34);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 20px 50px rgba(0,0,0,.35)}
 .g-lbl{display:block;font:500 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,246,227,.78)}
 .glass b{display:block;font:700 clamp(46px,5vw,62px)/1 var(--display);color:var(--yellow);margin:8px 0 14px;font-variant-numeric:tabular-nums}
 .g-step{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:16px;line-height:1.3}
@@ -377,6 +377,20 @@ a{text-decoration-color:currentColor;text-decoration-thickness:1px}
 .shelf-row img:nth-child(odd){transform:rotate(-1.6deg)}
 .shelf-row img:nth-child(even){transform:rotate(1.4deg) translateY(8px)}
 
+.peek-btn{flex:none;position:relative;padding:0;border:0;background:none;cursor:pointer;scroll-snap-align:center;transform:rotate(-1.6deg)}
+.peek-btn:nth-child(even){transform:rotate(1.4deg) translateY(8px)}
+.shelf-row .peek-btn img{display:block;transform:none}
+.peek-btn span{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);white-space:nowrap;font:700 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:10px 14px 9px;border-radius:12px;background:var(--navy);color:var(--yellow);box-shadow:0 6px 14px rgba(0,0,0,.35)}
+.peek-btn:hover span,.peek-btn:focus-visible span{background:var(--yellow);color:var(--navy)}
+#peek{border:0;padding:0;background:transparent;max-width:100vw;max-height:100vh;width:100vw;height:100vh;overflow:hidden}
+#peek::backdrop{background:rgba(20,26,52,.9);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+#peek[open]{display:flex;flex-direction:column;justify-content:center}
+.peek-row{display:flex;gap:18px;justify-content:safe center;overflow-x:auto;scroll-snap-type:x mandatory;padding:20px max(16px,calc((100vw - 1180px)/2));align-items:center}
+.peek-row img{flex:none;height:min(78vh,820px);width:auto;border:6px solid #fff;box-shadow:0 20px 50px rgba(0,0,0,.5);scroll-snap-align:center}
+.peek-cap{margin:6px 16px 0;text-align:center;color:var(--cream);font-size:15px}
+.peek-x{position:absolute;top:14px;right:16px;width:48px;height:48px;border-radius:14px;border:0;background:var(--yellow);color:var(--navy);font:400 30px/1 var(--display);cursor:pointer;z-index:2}
+@media (max-width:900px){.peek-row img{height:auto;width:min(84vw,420px)}}
+
 /* правила: сворачиваемые разделы */
 .layout{padding-block:56px 64px}
 body:not(.is-reg) .layout{grid-template-columns:minmax(0,1fr);max-width:900px}
@@ -408,6 +422,10 @@ footer{border-top:0;background:var(--navy);color:var(--cream)}
 footer .muted,footer small{color:rgba(255,246,227,.7)}
 footer a{color:var(--cream)}
 footer .copy{display:none}
+.quiet{position:static}
+footer .quiet-row{flex-basis:100%}
+footer .quiet input{color:var(--cream);border-color:rgba(255,246,227,.22)}
+footer .quiet input:hover,footer .quiet input:focus{border-color:var(--cream)}
 footer .wrap>div{min-width:0;line-height:1.5}
 .regbar{box-shadow:none;border-radius:14px;background:var(--yellow);color:var(--navy);border:0}
 
@@ -437,7 +455,6 @@ footer .wrap>div{min-width:0;line-height:1.5}
 
 <header class="cover">
   <div class="wrap">
-    <form class="quiet" id="quietForm" autocomplete="off"><input id="quietIn" type="text" aria-label="Кодовое слово" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="40"></form>
     <div class="hero">
       <div class="hero-txt">
         <div class="mast" aria-label="Linger long"><span class="slab">LINGER</span><span class="script">long</span></div>
@@ -454,8 +471,8 @@ footer .wrap>div{min-width:0;line-height:1.5}
       <div class="hero-art">
         <div class="fan" aria-hidden="true">
           <img src="cover-5.jpg" alt="" width="560" height="800">
-          <img src="cover-2.jpg" alt="" width="560" height="800">
           <img src="cover-8.jpg" alt="" width="560" height="800">
+          <img src="cover-2.jpg" alt="" width="560" height="800">
         </div>
         <div class="glass">
           <span class="g-lbl">Стоимость участия</span>
@@ -489,8 +506,14 @@ footer .wrap>div{min-width:0;line-height:1.5}
     <h2 id="shelfH">Альбомы, которые мы напечатали</h2>
     <p>У каждого своя тема и свои люди. «Сидзима» будет следующим.</p>
   </div>
-  <div class="shelf-row" tabindex="0" aria-label="Обложки прошлых альбомов"><img src="cover-8.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Гнездо»"><img src="cover-7.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Прощай, былое»"><img src="cover-6.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пронзительно»"><img src="cover-5.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Грозы и грёзы»"><img src="cover-4.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Начало»"><img src="cover-3.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Rolling Stone»"><img src="cover-2.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Slow Art»"><img src="cover-1.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пробуждение»"></div>
+  <div class="shelf-row" tabindex="0" aria-label="Обложки прошлых альбомов"><button type="button" class="peek-btn" data-peek="8" data-n="5"><img src="cover-8.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Гнездо»"><span>Заглянуть внутрь</span></button><img src="cover-7.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Прощай, былое»"><img src="cover-6.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пронзительно»"><img src="cover-5.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Грозы и грёзы»"><img src="cover-4.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Начало»"><button type="button" class="peek-btn" data-peek="3" data-n="4"><img src="cover-3.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Rolling Stone»"><span>Заглянуть внутрь</span></button><img src="cover-2.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Slow Art»"><img src="cover-1.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пробуждение»"></div>
 </section>
+
+<dialog id="peek" aria-label="Страницы альбома">
+  <button type="button" class="peek-x" aria-label="Закрыть">×</button>
+  <div class="peek-row" tabindex="0"></div>
+  <p class="peek-cap">Несколько страниц альбома. Листайте вбок. Целиком альбом получают его участники.</p>
+</dialog>
 
 <div class="wrap only-reg" id="regBar">
   <div class="regbar"><b id="regBarHello">Здравствуйте!</b> Вы вошли как постоянный участник. Условия участия те же, что у всех участников, отличается только стоимость — она в разделе 4. Нажмите «Прочитано» под каждым разделом, и в конце откроется ваша анкета. <button type="button" class="linkbtn" id="regBarOut">Выйти</button></div>
@@ -846,9 +869,10 @@ footer .wrap>div{min-width:0;line-height:1.5}
 
 <footer>
   <div class="wrap">
-    <div>Организационные вопросы — в Telegram: <b><a data-k="contactMain" href="https://t.me/yuliyakobyzeva" target="_blank" rel="noopener">@yuliyakobyzeva</a></b> <button class="copy" type="button" data-copy="contactMain">копировать</button></div>
-    <div>Фото, файлы, техника — в Telegram: <b><a data-k="contactTech" href="https://t.me/artiechoke" target="_blank" rel="noopener">@artiechoke</a></b> <button class="copy" type="button" data-copy="contactTech">копировать</button></div>
+    <div>Организационные вопросы — Юля, в Telegram: <b><a data-k="contactMain" href="https://t.me/yuliyakobyzeva" target="_blank" rel="noopener">@yuliyakobyzeva</a></b> <button class="copy" type="button" data-copy="contactMain">копировать</button></div>
+    <div>Фото, файлы, техника — Артём, в Telegram: <b><a data-k="contactTech" href="https://t.me/artiechoke" target="_blank" rel="noopener">@artiechoke</a></b> <button class="copy" type="button" data-copy="contactTech">копировать</button></div>
     <div class="muted">Linger Long · Instagram <a data-k="instagram" href="https://www.instagram.com/lingerlong.art/" target="_blank" rel="noopener">@lingerlong.art</a></div>
+    <div class="quiet-row"><form class="quiet" id="quietForm" autocomplete="off"><input id="quietIn" type="text" aria-label="Кодовое слово" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="40"></form></div>
     <div class="muted" id="unpLine" hidden><span data-opname>Медюхо Юлия Валерьевна</span> · УНП <span data-k="unp">EB0320039</span></div>
   </div>
 </footer>
@@ -1051,6 +1075,15 @@ function boot(C){
     if (d0 && el) { var dt = new Date(d0[0]+'T23:59:59'); if (dt >= new Date()) {
       var mon = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
       el.textContent = 'Анкета до ' + dt.getDate() + ' ' + mon[dt.getMonth()]; el.hidden = false; } }
+  })();
+
+  // «Заглянуть внутрь»: несколько страниц альбома в окне
+  (function(){ var dlg = $('#peek'); if (!dlg || !dlg.showModal) { $$('.peek-btn span').forEach(function(e){ e.hidden = true; }); return; }
+    $$('.peek-btn').forEach(function(b){ b.addEventListener('click', function(){ var row = $('.peek-row', dlg), k = b.getAttribute('data-peek'), n = +b.getAttribute('data-n'), h = '';
+      for (var i = 1; i <= n; i++) h += '<img src="peek-' + k + '-' + i + '.jpg" alt="Страница альбома, ' + i + ' из ' + n + '">';
+      row.innerHTML = h; row.scrollLeft = 0; dlg.showModal(); }); });
+    $('.peek-x', dlg).addEventListener('click', function(){ dlg.close(); });
+    dlg.addEventListener('click', function(e){ if (e.target === dlg) dlg.close(); });
   })();
 
   // прочтение разделов
