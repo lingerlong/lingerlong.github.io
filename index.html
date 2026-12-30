@@ -8,7 +8,7 @@
 <meta name="description" content="Правила участия в коллективном альбоме Linger Long: стоимость, сроки, материалы, фото, оплата, юридическая информация.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@400;500;700&family=PT+Serif:ital,wght@0,400;0,700;1,400&family=Sacramento&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Oswald:wght@400;500;700&family=Lora:ital,wght@0,400;0,600;0,700;1,400&family=Sacramento&display=swap">
 <script>
 /* ==== НАСТРОЙКИ САЙТА (меняются здесь или подставляются из таблицы при запуске через Apps Script) ==== */
 window.LL_CONFIG = /*LL_CONFIG*/{
@@ -305,6 +305,113 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;justify-content:space-bet
 body:not(.is-reg) .only-reg{display:none!important}
 body.is-reg .only-std{display:none!important}
 .nick a,footer a{text-decoration-thickness:2px}
+
+/* ===== оформление 3.0: палитра и шрифты постов проекта ===== */
+:root{--paper:#FFF6E3;--sheet:#FFFDF7;--ink:#232F5C;--ink-soft:#59628a;--pink:#E8336E;--red:#E8336E;--sky:#7FC4CF;--lilac:#D5C8EC;--line:#232F5C26;
+  --navy:#232F5C;--yellow:#F6CF63;--cream:#FFF6E3;--serif:"Lora",Georgia,"Times New Roman",serif}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#141A34;--sheet:#1D2548;--ink:#FFF6E3;--ink-soft:#B7BFDC;--pink:#F2709A;--red:#F2709A;--sky:#2E5560;--lilac:#3F3566;--line:#FFF6E326}}
+:root[data-theme="dark"]{--paper:#141A34;--sheet:#1D2548;--ink:#FFF6E3;--ink-soft:#B7BFDC;--pink:#F2709A;--red:#F2709A;--sky:#2E5560;--lilac:#3F3566;--line:#FFF6E326}
+body{background-image:none;font-size:17px;line-height:1.65}
+a{text-decoration-color:currentColor;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--yellow);outline-offset:3px}
+.btn-main{display:inline-block;font:700 18px/1.2 var(--display);letter-spacing:.06em;text-transform:uppercase;text-decoration:none;padding:19px 30px 18px;border-radius:14px;background:var(--yellow);color:var(--navy);border:0;box-shadow:0 6px 0 rgba(0,0,0,.28);transition:transform .12s,box-shadow .12s}
+.btn-main:hover{transform:translateY(-2px);box-shadow:0 8px 0 rgba(0,0,0,.28)}
+.btn-main:active{transform:translateY(3px);box-shadow:0 3px 0 rgba(0,0,0,.28)}
+
+/* шапка */
+.cover{background:var(--navy);color:var(--cream);border-bottom:0;padding-block:26px 0;overflow:hidden;position:relative}
+.cover .wrap{position:relative}
+.cover .quiet{top:-12px}
+.cover .quiet input{color:var(--cream);border-color:rgba(255,246,227,.2)}
+.cover .quiet input:hover,.cover .quiet input:focus{border-color:var(--cream)}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:40px;align-items:center;padding-bottom:64px}
+.cover .mast .slab{font-size:clamp(30px,3.4vw,42px);color:var(--cream)}
+.cover .mast .script{font-size:clamp(28px,3vw,38px);color:var(--yellow)}
+.cover .handle{margin-top:10px;color:rgba(255,246,227,.62);font-size:12px}
+.cover h1{font:700 clamp(46px,7.4vw,96px)/.95 var(--display);color:var(--yellow);margin:44px 0 22px;letter-spacing:0}
+.cover .lede{font-size:clamp(18px,1.7vw,21px);line-height:1.5;max-width:30em;color:var(--cream)}
+.hero-act{display:flex;flex-wrap:wrap;align-items:center;gap:16px 20px;margin-top:30px}
+.apply-till{display:inline-block;margin:0;font:500 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:11px 14px 10px;border:1.5px solid rgba(255,246,227,.55);border-radius:12px;background:transparent;color:var(--cream);transform:none}
+.cover .lede-next{margin:22px 0 0;font-size:15px;line-height:1.55;color:rgba(255,246,227,.72);max-width:32em}
+.cover .lede-next a{color:var(--cream);white-space:nowrap}
+.hero-art{position:relative;min-height:560px}
+.fan img{position:absolute;width:min(46%,250px);height:auto;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.45)}
+.fan img:nth-child(1){left:0;top:70px;transform:rotate(-9deg)}
+.fan img:nth-child(2){left:27%;top:6px;transform:rotate(-1deg)}
+.fan img:nth-child(3){right:0;top:60px;transform:rotate(8deg)}
+.glass{position:absolute;left:6%;right:6%;bottom:0;padding:22px 24px 20px;border-radius:22px;color:var(--cream);background:rgba(35,47,92,.46);border:1px solid rgba(255,246,227,.34);-webkit-backdrop-filter:blur(18px) saturate(1.25);backdrop-filter:blur(18px) saturate(1.25);box-shadow:0 20px 50px rgba(0,0,0,.35)}
+.g-lbl{display:block;font:500 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,246,227,.78)}
+.glass b{display:block;font:700 clamp(46px,5vw,62px)/1 var(--display);color:var(--yellow);margin:8px 0 14px;font-variant-numeric:tabular-nums}
+.g-step{display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:16px;line-height:1.3}
+.stepper{display:flex;align-items:center;gap:4px;flex:none}
+.stepper button{width:44px;height:44px;border-radius:12px;border:1.5px solid rgba(255,246,227,.6);background:transparent;color:var(--cream);font:500 24px/1 var(--display);cursor:pointer}
+.stepper button:hover:not(:disabled){background:var(--cream);color:var(--navy)}
+.stepper button:disabled{opacity:.3;cursor:default}
+.stepper output{min-width:38px;text-align:center;font:700 26px/1 var(--display);font-variant-numeric:tabular-nums}
+.g-sum{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:rgba(255,246,227,.82)}
+.glass small{display:block;font-size:14.5px;line-height:1.45;color:rgba(255,246,227,.82)}
+
+/* полка альбомов */
+.shelf{background:var(--yellow);color:var(--navy);padding:44px 0 40px}
+.shelf h2{font:700 clamp(28px,4.2vw,46px)/1 var(--display);text-transform:uppercase;margin:0 0 8px}
+.shelf p{margin:0;font-size:17px;max-width:34em}
+.shelf-row{display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x proximity;padding:30px max(16px,calc((100vw - 1120px)/2 + 16px)) 22px;scrollbar-width:thin;scrollbar-color:var(--navy) transparent}
+.shelf-row img{flex:none;height:330px;width:auto;border:5px solid #fff;box-shadow:0 12px 26px rgba(35,47,92,.32);scroll-snap-align:center}
+.shelf-row img:nth-child(odd){transform:rotate(-1.6deg)}
+.shelf-row img:nth-child(even){transform:rotate(1.4deg) translateY(8px)}
+
+/* правила: сворачиваемые разделы */
+.layout{padding-block:56px 64px}
+body:not(.is-reg) .layout{grid-template-columns:minmax(0,1fr);max-width:900px}
+body:not(.is-reg) .side,body:not(.is-reg) [data-sec] .read{display:none}
+main{gap:0;counter-reset:sec}
+.rules-head{margin-bottom:26px}
+.rules-head h2{font:700 clamp(32px,5vw,56px)/1 var(--display);text-transform:uppercase;margin:0 0 10px}
+.rules-head p{margin:0 0 10px;color:var(--ink-soft)}
+.linkbtn#expandAll{font:500 15px/1 var(--display);letter-spacing:.06em;text-transform:uppercase}
+.sheet.acc{background:transparent;border:0;border-top:2px solid var(--ink);border-radius:0;padding:0;counter-increment:sec}
+.sheet.acc:last-of-type{border-bottom:2px solid var(--ink)}
+.sheet.acc .tape,.sheet.acc .sec-body>.bracket{display:none}
+.sheet.acc>h2{margin:0;font-size:clamp(20px,2.6vw,27px);line-height:1.1}
+.sec-btn{display:flex;align-items:center;gap:16px;width:100%;padding:18px 2px;background:none;border:0;color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;text-align:left;cursor:pointer}
+.sec-btn::before{content:counter(sec);flex:none;width:42px;height:42px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--yellow);color:var(--navy);font:700 20px/1 var(--display)}
+.sheet.acc:nth-of-type(4n+2) .sec-btn::before{background:#7FC4CF}
+.sheet.acc:nth-of-type(4n+3) .sec-btn::before{background:#EDA98A}
+.sheet.acc:nth-of-type(4n) .sec-btn::before{background:#B9E2A6}
+.sec-btn::after{content:"+";margin-left:auto;flex:none;font:400 34px/1 var(--display);transition:transform .2s}
+.sheet.acc.open .sec-btn::after{transform:rotate(45deg)}
+.sec-btn:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
+.sec-body{display:none;padding:2px 0 30px 58px}
+.sheet.acc.open .sec-body{display:block}
+.final{border-radius:22px;border:0;padding:36px clamp(20px,4vw,44px);margin-top:44px;background:var(--navy);color:var(--cream)}
+.final .muted{color:rgba(255,246,227,.74)}
+.final .btn-main{margin-top:10px}
+.final h2{color:var(--yellow)}
+footer{border-top:0;background:var(--navy);color:var(--cream)}
+footer .muted,footer small{color:rgba(255,246,227,.7)}
+footer a{color:var(--cream)}
+.regbar{box-shadow:none;border-radius:14px;background:var(--yellow);color:var(--navy);border:0}
+
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:34px;padding-bottom:40px}
+  .cover h1{margin-top:30px}
+  .hero-art{min-height:0;padding-top:0}
+  .fan{position:relative;height:clamp(250px,62vw,400px)}
+  .fan img{width:40%}
+  .fan img:nth-child(1){left:1%;top:26px}
+  .fan img:nth-child(2){left:30%;top:0}
+  .fan img:nth-child(3){right:1%;top:22px}
+  .glass{position:relative;left:auto;right:auto;margin-top:-64px}
+  .shelf-row img{height:250px}
+  .sec-body{padding-left:0}
+}
+@media (max-width:420px){
+  .btn-main{display:block;text-align:center}
+  .hero-act{flex-direction:column;align-items:stretch}
+  .apply-till{border:0;padding:0;text-align:left;color:rgba(255,246,227,.85)}
+  .sec-btn{gap:12px}
+  .sec-btn::before{width:36px;height:36px;font-size:17px}
+}
 </style>
 </head>
 <body>
@@ -312,30 +419,51 @@ body.is-reg .only-std{display:none!important}
 <header class="cover">
   <div class="wrap">
     <form class="quiet" id="quietForm" autocomplete="off"><input id="quietIn" type="text" aria-label="Кодовое слово" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" enterkeyhint="go" maxlength="40"></form>
-    <div class="mast" aria-label="Linger long"><span class="slab">LINGER</span><span class="script">long</span></div>
-    <div class="handle" id="handle">проект творцов современности · альбом для участников</div>
-    <div class="cover-grid">
-      <div>
+    <div class="hero">
+      <div class="hero-txt">
+        <div class="mast" aria-label="Linger long"><span class="slab">LINGER</span><span class="script">long</span></div>
+        <div class="handle" id="handle">проект творцов современности · альбом для участников</div>
         <h1 id="issueTitle">Альбом «Сидзима»</h1>
-        <p class="lede only-std">Печатный альбом поэтов, писателей, художников, фотографов и мастеров Беларуси. У каждого участника свои страницы: портрет, интервью, ваши работы и QR-код, по которому вы сами читаете свои стихи или рассказ.</p>
-        <p class="apply-till only-std" id="applyTill" hidden></p>
-        <div class="dm only-std">
-          <a class="dm-btn" id="applyBtn" href="#agree" target="_blank" rel="noopener">Подать заявку</a>
-          <a class="dm-alt" id="dmBtn" href="https://ig.me/m/lingerlong.art" target="_blank" rel="noopener">или задать вопрос в Instagram</a>
-        </div>
-        <p class="lede-next only-std">Заявка ни к чему не обязывает: отвечаем в течение трёх дней, оплата только после одобрения и когда вы увидите свои страницы. Правила ниже, согласие с ними вы подтверждаете в анкете.</p>
+        <p class="lede only-std">Печатный альбом поэтов, писателей, художников, фотографов и мастеров Беларуси. У вас в нём свои страницы: портрет, интервью, ваши работы и QR‑код, по которому вы сами читаете свои стихи или рассказ.</p>
         <p class="lede only-reg">Здесь всё, что нужно знать до заявки. Под каждым разделом кнопка «Прочитано», в конце страницы анкета.</p>
+        <div class="hero-act only-std">
+          <a class="btn-main" id="applyBtn" href="#apply" target="_blank" rel="noopener">Подать заявку</a>
+          <span class="apply-till" id="applyTill" hidden></span>
+        </div>
+        <p class="lede-next only-std">Отвечаем за три дня. Оплата после одобрения, когда вы увидите свои страницы. <a id="dmBtn" href="https://ig.me/m/lingerlong.art" target="_blank" rel="noopener">Задать вопрос в Instagram</a></p>
       </div>
-      <div class="cover-note">
-        <div class="price-stamp">
-          <span class="bracket">экземпляр альбома</span><br>
-          <b id="stampPrice">78 BYN</b>
-          <small id="stampNote">+ 9 BYN за каждую вашу страницу. От 3 страниц — два экземпляра. Максимум 5 страниц.</small>
+      <div class="hero-art">
+        <div class="fan" aria-hidden="true">
+          <img src="cover-5.jpg" alt="" width="560" height="800">
+          <img src="cover-2.jpg" alt="" width="560" height="800">
+          <img src="cover-8.jpg" alt="" width="560" height="800">
+        </div>
+        <div class="glass">
+          <span class="g-lbl">Стоимость участия</span>
+          <b id="stampPrice">87 BYN</b>
+          <div class="g-step only-std">
+            <span id="hcLbl">Сколько страниц будет вашими</span>
+            <div class="stepper" role="group" aria-labelledby="hcLbl">
+              <button type="button" id="hcMinus" aria-label="Меньше страниц">−</button>
+              <output id="hcN" aria-live="polite">1</output>
+              <button type="button" id="hcPlus" aria-label="Больше страниц">+</button>
+            </div>
+          </div>
+          <p class="g-sum only-std" id="hcSum"></p>
+          <small id="stampNote"></small>
         </div>
       </div>
     </div>
   </div>
 </header>
+
+<section class="shelf" aria-labelledby="shelfH">
+  <div class="wrap">
+    <h2 id="shelfH">Альбомы, которые мы напечатали</h2>
+    <p>У каждого своя тема и свои люди. «Сидзима» будет следующим.</p>
+  </div>
+  <div class="shelf-row" tabindex="0" aria-label="Обложки прошлых альбомов"><img src="cover-8.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Гнездо»"><img src="cover-7.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Прощай, былое»"><img src="cover-6.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пронзительно»"><img src="cover-5.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Грозы и грёзы»"><img src="cover-4.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Начало»"><img src="cover-3.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Rolling Stone»"><img src="cover-2.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Slow Art»"><img src="cover-1.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пробуждение»"></div>
+</section>
 
 <div class="wrap only-reg" id="regBar">
   <div class="regbar"><b id="regBarHello">Здравствуйте!</b> Вы вошли как постоянный участник. Условия участия те же, что у всех участников, отличается только стоимость — она в разделе 4. Нажмите «Прочитано» под каждым разделом, и в конце откроется ваша анкета. <button type="button" class="linkbtn" id="regBarOut">Выйти</button></div>
@@ -391,6 +519,11 @@ body.is-reg .only-std{display:none!important}
 
 <div class="wrap layout" id="authorView">
   <main id="main">
+    <div class="rules-head">
+      <h2>Правила участия</h2>
+      <p>Двенадцать коротких разделов. Откройте те, что важны вам.</p>
+      <button type="button" class="linkbtn" id="expandAll" aria-pressed="false">Развернуть все</button>
+    </div>
 
     <section class="sheet" id="about" data-sec>
       <span class="tape" aria-hidden="true"></span>
@@ -655,10 +788,9 @@ body.is-reg .only-std{display:none!important}
     </section>
 
     <section class="final only-std" id="apply" aria-labelledby="applyH">
-      <span class="bracket" style="color:inherit;opacity:.7">анкета</span>
-      <h2 id="applyH">Подать заявку</h2>
-      <p class="muted">В анкете семь отдельных согласий: с правилами, обработкой персональных данных, публикацией данных, лицензией на материалы, записью голоса и видео, портретом от нейросети и порядком оплаты. Отмечать разделы «Прочитано» не обязательно, это закладки для вас.</p>
-      <a class="cta" id="applyBtn2" href="#" target="_blank" rel="noopener">Заполнить анкету</a>
+      <h2 id="applyH">Правила понятны?</h2>
+      <p class="muted">Нажимая кнопку, вы подтверждаете, что прочитали правила и согласны с ними. В анкете отдельно отметите согласие на обработку данных, лицензию на материалы и порядок оплаты.</p>
+      <a class="btn-main" id="applyBtn2" href="#" target="_blank" rel="noopener">Согласен(на), к анкете</a>
       <p class="muted" id="applyMissing" hidden>Анкета откроется здесь после запуска набора. Пока можно написать в Telegram: <a data-k="contactMain" href="https://t.me/yuliyakobyzeva" target="_blank" rel="noopener">@yuliyakobyzeva</a>.</p>
     </section>
 
@@ -682,7 +814,6 @@ body.is-reg .only-std{display:none!important}
       <div class="count"><span id="doneN">0</span> / <span id="totalN">12</span></div>
       <div class="bar" aria-hidden="true"><i id="barFill"></i></div>
     </div>
-    <a class="side-apply only-std" id="applyBtn3" href="#" target="_blank" rel="noopener">Подать заявку</a>
     <ul class="toc" id="toc"></ul>
   </aside>
 </div>
@@ -800,10 +931,20 @@ function boot(C){
   ['#unpLine','#unpLegal'].forEach(function(q){ var el = $(q); if (el) el.hidden = !C.unp; });
   // картинка-инструкция по оплате (Настройки → PAY_GUIDE_URL)
   if (C.payGuideUrl && $('#payGuideImg')) { $('#payGuideImg').src = C.payGuideUrl; $('#payGuideLink').href = C.payGuideUrl; }
-  $('#stampPrice').textContent = C.priceCopy + ' BYN';
-  function setStamp(){ $('#stampNote').textContent = REG
-    ? 'Фиксированная стоимость для постоянных участников: до ' + C.maxPages + ' страниц, без доплаты за страницы. Доставка отдельно.'
-    : '+ ' + C.pricePage + ' BYN за каждую вашу страницу. От ' + C.pagesForTwoCopies + ' страниц — два экземпляра. Максимум ' + C.maxPages + ' страниц.'; }
+  // цена в шапке: счётчик страниц считает сумму сразу
+  var hcN = 1;
+  function setStamp(){
+    var r = price(hcN, 0), note = $('#stampNote');
+    if (REG) { $('#stampPrice').textContent = (C.priceRegular || C.priceCopy) + ' BYN';
+      note.textContent = 'Фиксированная стоимость для постоянных участников: до ' + C.maxPages + ' страниц, без доплаты за страницы. Доставка отдельно.'; note.hidden = false; return; }
+    note.hidden = true;
+    $('#stampPrice').textContent = r.total + ' BYN'; $('#hcN').textContent = hcN;
+    $('#hcMinus').disabled = hcN <= 1; $('#hcPlus').disabled = hcN >= C.maxPages;
+    var pg = hcN === 1 ? 'страница' : (hcN < 5 ? 'страницы' : 'страниц');
+    $('#hcSum').textContent = (r.copies > 1 ? 'Два печатных экземпляра' : 'Один печатный экземпляр') + ' и ' + hcN + ' ' + pg + ' в альбоме.' + (C.deliveryEuropost ? ' Доставка Европочтой: ещё ' + C.deliveryEuropost + ' BYN.' : '');
+  }
+  $('#hcMinus').addEventListener('click', function(){ if (hcN > 1) { hcN--; setStamp(); } });
+  $('#hcPlus').addEventListener('click', function(){ if (hcN < C.maxPages) { hcN++; setStamp(); } });
   setStamp();
   document.title = 'Linger Long · Правила для участников · ' + C.issue;
   $('#regTotal').textContent = $('#regTotal2').textContent = ((C.priceRegular||C.priceCopy) + (C.deliveryEuropost||0)) + ' BYN';
@@ -859,6 +1000,8 @@ function boot(C){
     ['#applyBtn','#applyBtn2','#applyBtn3'].forEach(function(q){ var a = $(q); if (!a) return;
       if (url) { a.href = url; } else if (q === '#applyBtn') { a.href = '#apply'; a.removeAttribute('target'); } else { a.hidden = true; } });
     if (!url && $('#applyMissing')) $('#applyMissing').hidden = false;
+    if ($('#applyBtn2')) $('#applyBtn2').addEventListener('click', function(){
+      try { store.set(KEY + '-accepted', new Date().toISOString()); if (!IN_GAS && C.apiUrl) api('api=rules&v=' + encodeURIComponent(C.version) + '&ua=' + encodeURIComponent(navigator.userAgent.slice(0,180))).catch(function(){}); } catch(e){} });
     var d0 = (C.deadlines||[])[0], el = $('#applyTill');
     if (d0 && el) { var dt = new Date(d0[0]+'T23:59:59'); if (dt >= new Date()) {
       var mon = ['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'];
@@ -876,6 +1019,23 @@ function boot(C){
     if (saved[s.id]) setRead(s,true);
     btn.addEventListener('click', function(){ setRead(s, btn.getAttribute('aria-pressed')!=='true'); persist(); });
   });
+  // разделы свёрнуты: заголовок раскрывает текст
+  function openSec(s, on){ s.classList.toggle('open', on); var b = $('.sec-btn', s); if (b) b.setAttribute('aria-expanded', on ? 'true' : 'false'); }
+  secs.forEach(function(s){
+    var h = $('h2', s), b = document.createElement('button'), body = document.createElement('div');
+    b.type = 'button'; b.className = 'sec-btn'; b.setAttribute('aria-expanded', 'false'); b.innerHTML = '<span></span>'; b.firstChild.textContent = h.textContent;
+    h.textContent = ''; h.appendChild(b); body.className = 'sec-body';
+    Array.prototype.slice.call(s.childNodes).forEach(function(n){ if (n !== h) body.appendChild(n); });
+    s.appendChild(body); s.classList.add('acc');
+    b.addEventListener('click', function(){ openSec(s, !s.classList.contains('open')); });
+  });
+  function openByHash(hash){ var id = (hash || '').replace(/^#/, ''); if (!id) return; var el = null; try { el = document.getElementById(decodeURIComponent(id)); } catch(e){}
+    var s = el && el.closest ? el.closest('[data-sec]') : null; if (s) openSec(s, true); }
+  document.addEventListener('click', function(e){ var a = e.target.closest ? e.target.closest('a[href^="#"]') : null; if (a) openByHash(a.getAttribute('href')); });
+  openByHash(location.hash);
+  $('#expandAll').addEventListener('click', function(){ var on = this.getAttribute('aria-pressed') !== 'true';
+    secs.forEach(function(s){ openSec(s, on); }); this.setAttribute('aria-pressed', on ? 'true' : 'false'); this.textContent = on ? 'Свернуть все' : 'Развернуть все'; });
+
   function setRead(s,on){ var btn=$('.read button',s); btn.setAttribute('aria-pressed', on?'true':'false'); btn.textContent = on ? 'Прочитано ✓' : 'Прочитано'; s.dataset.read = on ? '1':''; update(); }
   function persist(){ var o={}; secs.forEach(function(s){ if(s.dataset.read) o[s.id]=1 }); store.set(RK()+'-read', JSON.stringify(o)); }
   function update(){
