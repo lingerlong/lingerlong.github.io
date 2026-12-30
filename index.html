@@ -524,6 +524,9 @@ body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;op
   .hero-bird{left:auto;right:-6px;bottom:-14px;width:min(280px,70vw);transform:scaleX(-1)}
 }
 @media (max-width:420px){.cover .apply-till{border:0;padding:0;background:none;text-align:left}}
+.handle span{white-space:nowrap}
+.handle i{font-style:normal}
+@media (max-width:560px){.handle span{display:block}.handle i{display:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -536,7 +539,7 @@ body::before{content:"";position:fixed;inset:0;z-index:50;pointer-events:none;op
     <div class="hero">
       <div class="hero-txt">
         <div class="mast" aria-label="Linger long"><span class="slab">LINGER</span><span class="script">long</span></div>
-        <div class="handle" id="handle">проект творцов современности · альбом для участников</div>
+        <div class="handle" id="handle"><span>проект творцов современности</span><i aria-hidden="true"> · </i><span>альбом для участников</span></div>
         <h1 id="issueTitle">Альбом «Сидзима»</h1>
         <p class="lede only-std">Печатный альбом поэтов, писателей, художников, фотографов и мастеров Беларуси. У вас в нём свои страницы: портрет, интервью, ваши работы и QR‑код, по которому вы сами читаете свои стихи или рассказ.</p>
         <p class="lede only-reg">Здесь всё, что нужно знать до заявки. Под каждым разделом кнопка «Прочитано», в конце страницы анкета.</p>
