@@ -379,6 +379,8 @@ a{text-decoration-color:currentColor;text-decoration-thickness:1px}
 
 .peek-btn{flex:none;position:relative;padding:0;border:0;background:none;cursor:pointer;scroll-snap-align:center;transform:rotate(-1.6deg)}
 .peek-btn:nth-child(even){transform:rotate(1.4deg) translateY(8px)}
+.shelf-row img{transition:scale .2s}
+.shelf-row img:hover{scale:1.04}
 .shelf-row .peek-btn img{display:block;transform:none}
 .peek-btn span{position:absolute;left:50%;top:-16px;transform:translateX(-50%);white-space:nowrap;font:700 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;padding:10px 14px 9px;border-radius:12px;background:var(--navy);color:var(--yellow);box-shadow:0 6px 14px rgba(0,0,0,.35)}
 .peek-btn:hover span,.peek-btn:focus-visible span{background:var(--yellow);color:var(--navy)}
@@ -483,8 +485,21 @@ html{overflow-x:clip}
 .cover .apply-till{border-color:var(--navy);color:var(--navy);background:rgba(255,255,255,.45)}
 .cover .lede-next{color:rgba(30,42,87,.74)}
 .cover .lede-next a{color:var(--navy)}
-.hero{padding-bottom:250px}
-.hero-bird{position:absolute;left:-10px;bottom:-24px;width:min(400px,32vw);height:auto;z-index:0;pointer-events:none;will-change:transform,opacity}
+.hero{padding-bottom:330px}
+.hero-bird{position:absolute;left:-10px;bottom:-28px;width:min(500px,38vw);aspect-ratio:710/637;z-index:0;pointer-events:none;will-change:transform,opacity}
+.hb-branch{position:absolute;inset:0;width:100%;height:100%;transform-origin:14% 100%;animation:branchSway 6s ease-in-out infinite}
+.hb-body{position:absolute;left:49.58%;top:20.88%;width:24.08%;height:auto;transform-origin:50% 92%;animation:birdLife 16s ease-in-out infinite}
+@keyframes branchSway{0%,100%{rotate:0deg}50%{rotate:.7deg}}
+@keyframes birdLife{
+  0%,8%{transform:none;opacity:1}
+  10%{transform:translateY(-2px) rotate(-3deg)}12%{transform:none}
+  20%{transform:scaleX(1)}21.5%{transform:scaleX(-1)}33%{transform:scaleX(-1)}34.5%{transform:scaleX(1)}
+  40%{transform:rotate(0)}42%{transform:rotate(9deg) translateY(1px)}44%{transform:rotate(5deg)}46%{transform:rotate(10deg) translateY(1px)}49%{transform:none}
+  58%{transform:translateY(0)}59.5%{transform:translateY(-5px)}61%{transform:translateY(0)}
+  68%{transform:none;opacity:1}70%{transform:translateY(4px) scale(1.03,.94)}
+  78%{transform:translate(260%,-230%) scale(.55) rotate(-14deg);opacity:1}80%{transform:translate(330%,-290%) scale(.45) rotate(-14deg);opacity:0}
+  88%{transform:translate(-320%,-240%) scale(.5) rotate(12deg);opacity:0}89%{opacity:1}
+  97%{transform:translate(0,-6px) scale(1.02)}98.5%{transform:translateY(3px) scale(1.03,.95)}100%{transform:none;opacity:1}}
 .hero{position:relative;z-index:1}
 .glass{background:rgba(30,42,87,.86);border-color:rgba(255,255,255,.4);box-shadow:0 24px 60px rgba(30,42,87,.35)}
 .fan img{animation:floaty 7s ease-in-out infinite}
@@ -524,14 +539,28 @@ html{overflow-x:clip}
 .rules-head h2{color:var(--ink)}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .sheet.acc:nth-of-type(4n) .sec-btn::before{background:#EEF3FA;color:#1E2A57}}
 @media (max-width:900px){
-  .hero{grid-template-columns:minmax(0,1fr);padding-bottom:236px}
-  .hero-bird{left:auto;right:-6px;bottom:-14px;width:min(280px,70vw);transform:scaleX(-1)}
+  .hero{grid-template-columns:minmax(0,1fr);padding-bottom:280px}
+  .hero-bird{left:auto;right:-6px;bottom:-16px;width:min(330px,84vw);transform:scaleX(-1)}
 }
 @media (max-width:420px){.cover .apply-till{border:0;padding:0;background:none;text-align:left}}
 .handle span{white-space:nowrap}
 .handle i{font-style:normal}
 @media (max-width:560px){.handle span{display:block}.handle i{display:none}}
 .nw{white-space:nowrap}
+.snow .fl{position:absolute;top:-14px;border-radius:50%;background:#fff;filter:drop-shadow(0 1px 1.5px rgba(70,100,150,.45));animation:snowfall linear infinite,snowsway ease-in-out infinite alternate}
+@keyframes snowfall{to{transform:translateY(1700px)}}
+.shelf .snow .fl{filter:none;opacity:.5}
+@keyframes snowsway{from{margin-left:-14px}to{margin-left:14px}}
+.glow{position:absolute;inset:0;z-index:0;pointer-events:none;opacity:0;transition:opacity .4s;background:radial-gradient(340px circle at var(--mx,50%) var(--my,50%),rgba(255,255,255,.75),transparent 70%)}
+.shelf .glow{background:radial-gradient(380px circle at var(--mx,50%) var(--my,50%),rgba(246,207,99,.16),transparent 70%)}
+.shelf>.wrap,.shelf-row,.book-wrap{position:relative;z-index:1}
+.cover .btn-main,.final .btn-main{animation:btnBreath 2.6s ease-in-out infinite}
+.cover .btn-main:hover,.final .btn-main:hover{animation-play-state:paused}
+@keyframes btnBreath{0%,100%{scale:1}50%{scale:1.04}}
+.cover .lede-next a{display:table;margin-top:12px;padding:8px 14px 7px;border-radius:999px;background:rgba(255,255,255,.7);border:1.5px solid var(--navy);color:var(--navy);text-decoration:none;font:700 14px/1 var(--display);letter-spacing:.06em;text-transform:uppercase;transition:background .15s,color .15s}
+.cover .lede-next a::before{content:"";display:inline-block;width:13px;height:13px;margin-right:8px;vertical-align:-2px;border:2px solid currentColor;border-radius:4px;background:radial-gradient(circle,transparent 2.5px,currentColor 3px,currentColor 4.2px,transparent 4.7px)}
+.cover .lede-next a:hover,.cover .lede-next a:focus-visible{background:var(--navy);color:#fff}
+@media (max-width:420px){.cover .apply-till{display:block;text-align:center;border:1.5px solid var(--navy);border-radius:12px;padding:12px 14px 11px;background:rgba(255,255,255,.6);font-size:17px;font-weight:700;letter-spacing:.1em}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -540,7 +569,7 @@ html{overflow-x:clip}
 <header class="cover">
   <div class="wrap">
     <div class="snow" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-    <img class="hero-bird" src="hero-bird.png" alt="" width="710" height="637">
+    <div class="hero-bird" aria-hidden="true"><img class="hb-branch" src="bird-branch.png" alt="" width="710" height="637"><img class="hb-body" src="bird-body.png" alt="" width="171" height="188"></div>
     <div class="hero">
       <div class="hero-txt">
         <div class="mast" aria-label="Linger long"><span class="slab">LINGER</span><span class="script">long</span></div>
@@ -588,11 +617,12 @@ html{overflow-x:clip}
 </header>
 
 <section class="shelf" aria-labelledby="shelfH">
+  <div class="snow" aria-hidden="true"></div>
   <div class="wrap">
     <h2 id="shelfH">Альбомы, которые мы напечатали</h2>
     <p>У каждого своя тема и свои люди. «Сидзима» будет следующим.</p>
   </div>
-  <div class="shelf-row" tabindex="0" aria-label="Обложки прошлых альбомов"><button type="button" class="peek-btn" data-peek="8" data-n="5"><img src="cover-8.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Гнездо»"><span>Полистать</span></button><img src="cover-7.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Прощай, былое»"><img src="cover-6.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пронзительно»"><img src="cover-5.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Грозы и грёзы»"><img src="cover-4.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Начало»"><button type="button" class="peek-btn" data-peek="3" data-n="4"><img src="cover-3.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Rolling Stone»"><span>Полистать</span></button><img src="cover-2.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Slow Art»"><img src="cover-1.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пробуждение»"></div>
+  <div class="shelf-row" tabindex="0" aria-label="Обложки прошлых альбомов"><button type="button" class="peek-btn" data-peek="8" data-n="5"><img src="cover-8.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Гнездо»"><span>Полистать</span></button><button type="button" class="peek-btn" data-peek="3" data-n="4"><img src="cover-3.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Rolling Stone»"><span>Полистать</span></button><button type="button" class="peek-btn" data-peek="9" data-n="3"><img src="cover-9.jpg" width="560" height="792" loading="lazy" alt="Обложка альбома «Звёздная пыль»"><span>Полистать</span></button><img src="cover-7.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Прощай, былое»"><img src="cover-6.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пронзительно»"><img src="cover-5.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Грозы и грёзы»"><img src="cover-4.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Начало»"><img src="cover-2.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Slow Art»"><img src="cover-1.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пробуждение»"></div>
   <div class="book-wrap" id="bookWrap" hidden>
     <div class="wrap book-head">
       <p>Это несколько страниц альбома, не подряд. Листайте пальцем или тяните страницу за уголок.</p>
@@ -1170,6 +1200,19 @@ function boot(C){
       el.textContent = 'Анкета до ' + dt.getDate() + ' ' + mon[dt.getMonth()]; el.hidden = false; } }
   })();
 
+  // снег в шапке: хлопья разного размера, заметные на светлом фоне
+  $$('.snow').forEach(function(box){ box.innerHTML = ''; var n = innerWidth < 700 ? 22 : 38;
+    for (var i = 0; i < n; i++) { var f = document.createElement('i'), sz = 3 + Math.random() * 7, d = 9 + Math.random() * 12;
+      f.className = 'fl'; f.style.setProperty('width', sz + 'px', 'important'); f.style.setProperty('height', sz + 'px', 'important');
+      f.style.left = (Math.random() * 100) + '%'; f.style.animationDuration = d + 's, ' + (3 + Math.random() * 3) + 's'; f.style.animationDelay = (-Math.random() * d) + 's, ' + (-Math.random() * 3) + 's';
+      f.style.opacity = String(.65 + Math.random() * .35); if (sz > 7) f.style.filter = 'blur(1.2px) drop-shadow(0 1px 2px rgba(70,100,150,.35))'; box.appendChild(f); } });
+
+  // мягкий свет за курсором в шапке и в ленте альбомов
+  (function(){ if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+    $$('.cover, .shelf').forEach(function(el){ var g = document.createElement('div'); g.className = 'glow'; g.setAttribute('aria-hidden', 'true'); el.insertBefore(g, el.firstChild);
+      el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect(); g.style.setProperty('--mx', (e.clientX - r.left) + 'px'); g.style.setProperty('--my', (e.clientY - r.top) + 'px'); g.style.opacity = '1'; });
+      el.addEventListener('pointerleave', function(){ g.style.opacity = '0'; }); }); })();
+
   // снегирь тает и чуть приподнимается, когда его уже увидели и листают дальше (без сдвига вбок: на телефонах он толкал страницу)
   (function(){ var bird = $('.hero-bird'); if (!bird || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
     var tick = false, mid = 0, wide = true;
@@ -1194,7 +1237,7 @@ function boot(C){
         for (i = 1; i <= n; i++) h += '<div class="pg"><img src="peek-' + k + '-' + i + '.jpg" alt="Страница альбома"></div>';
         h += '<div class="pg"><div class="pg-text"><b>Это только несколько страниц</b><span>Целиком альбом получают его участники: на бумаге и в электронном виде.</span></div></div>';
         if (n % 2 === 0) h += '<div class="pg"><div class="pg-text"><b>В каждом альбоме 52 страницы</b><span>Портреты, интервью, стихи, проза, фотографии и картины участников.</span></div></div>';
-        h += '<div class="pg" data-density="hard"><div class="pg-back">LINGER</div></div>';
+        h += '<div class="pg" data-density="hard"><img src="back-' + k + '.jpg" alt="Задняя обложка альбома"></div>';
         book.innerHTML = h; $('#bookStage').appendChild(book); $('#bookWrap').hidden = false;
         flip = new St.PageFlip(book, {width: 420, height: 592, size: 'stretch', minWidth: 250, maxWidth: 480, minHeight: 352, maxHeight: 677, showCover: true, usePortrait: true, mobileScrollSupport: true, maxShadowOpacity: .45, flippingTime: 800});
         flip.loadFromHTML($$('.pg', book));
