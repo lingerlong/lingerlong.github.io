@@ -422,8 +422,11 @@ main{gap:0;counter-reset:sec}
 .sheet.acc:nth-of-type(4n) .sec-btn::before{background:#B9E2A6}
 .sec-btn::after{content:"+";margin-left:auto;flex:none;font:400 34px/1 var(--display);transition:transform .2s}
 .sheet.acc.open .sec-btn::after{transform:rotate(45deg)}
-.sec-btn:hover span{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:5px}
-.sec-body{display:none;padding:2px 0 30px 58px}
+.sec-btn{padding-left:10px;padding-right:12px;border-radius:12px;transition:background .15s}
+.sec-btn:hover,.sec-btn:focus-visible{background:color-mix(in srgb,var(--ink) 7%,transparent)}
+.sheet.acc.open .sec-btn{background:color-mix(in srgb,var(--ink) 9%,transparent)}
+.sheet.acc.open .sec-btn span{color:var(--berry)}
+.sec-body{display:none;padding:14px 0 30px 68px}
 .sheet.acc.open .sec-body{display:block}
 .final{border-radius:22px;border:0;padding:36px clamp(20px,4vw,44px);margin-top:44px;background:var(--navy);color:var(--cream)}
 .final .muted{color:rgba(255,246,227,.74)}
@@ -1165,11 +1168,14 @@ function boot(C){
       el.textContent = 'Анкета до ' + dt.getDate() + ' ' + mon[dt.getMonth()]; el.hidden = false; } }
   })();
 
-  // снегирь на ветке уплывает за край, когда страницу листают вниз
+  // снегирь на ветке уплывает за край, когда его уже увидели и листают дальше
   (function(){ var bird = $('.hero-bird'); if (!bird || (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches)) return; var tick = false;
-    window.addEventListener('scroll', function(){ if (tick) return; tick = true; requestAnimationFrame(function(){ tick = false;
-      var y = Math.min(window.scrollY || 0, 700), flip = innerWidth <= 900 ? -1 : 1;
-      bird.style.transform = 'translate(' + (-flip * y * .5) + 'px,' + (-y * .12) + 'px)' + (flip < 0 ? ' scaleX(-1)' : ''); bird.style.opacity = String(Math.max(0, 1 - y / 520)); }); }, {passive:true});
+    function place(){ tick = false; bird.style.transform = ''; bird.style.opacity = '1';
+      var flip = innerWidth <= 900 ? -1 : 1, r = bird.getBoundingClientRect(), start = innerHeight * .45;
+      var y = Math.max(0, Math.min(1, (start - (r.top + r.height * .5)) / 380));
+      bird.style.transform = 'translate(' + (-flip * y * 260) + 'px,' + (-y * 60) + 'px)' + (flip < 0 ? ' scaleX(-1)' : ''); bird.style.opacity = String(1 - y); }
+    window.addEventListener('scroll', function(){ if (!tick) { tick = true; requestAnimationFrame(place); } }, {passive:true});
+    window.addEventListener('resize', place); place();
   })();
 
   // «Заглянуть внутрь»: несколько страниц альбома в окне
