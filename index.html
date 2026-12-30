@@ -653,6 +653,7 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
 /* glow: одинаковая сила света по обе стороны стыка шапки и ленты */
 .cover .glow{-webkit-mask-image:linear-gradient(#000 0,#000 calc(100% - 460px),rgba(0,0,0,.43) 100%);mask-image:linear-gradient(#000 0,#000 calc(100% - 460px),rgba(0,0,0,.43) 100%)}
 .shelf .glow{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,221,150,.258),rgba(255,236,200,.12) 45%,transparent 72%)}
+.hero-bird img.sing{animation:birdSing .5s ease-in-out 2}@keyframes birdSing{50%{translate:0 -4px}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -1317,6 +1318,19 @@ function boot(C){
         sp.style.cssText = 'left:' + (x + (Math.random() - .5) * 26) + 'px;top:' + (y + (Math.random() - .5) * 26) + 'px;width:' + s + 'px;height:' + s + 'px;--dx:' + ((Math.random() - .5) * 40) + 'px';
         z.g.appendChild(sp); setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 900); }); });
     document.addEventListener('pointerleave', function(){ zones.forEach(function(z){ z.g.style.opacity = '0'; }); }); })();
+
+  // снегирь поёт: на компьютере — когда «солнышко» рядом, на телефоне — по нажатию на него
+  (function(){ var img = $('.hero-bird img'); if (!img || !window.Audio) return;
+    var a = new Audio('bird-song.mp3'); a.preload = 'none'; a.volume = .35; var last = 0, armed = false;
+    function sing(){ var now = Date.now(); if (now - last < 6000) return; last = now; try { a.currentTime = 0; } catch (e) {}
+      var p = a.play(); if (p && p.catch) p.catch(function(){ last = 0; }); img.classList.remove('sing'); void img.offsetWidth; img.classList.add('sing'); }
+    // браузер разрешает звук только после первого нажатия на странице
+    ['pointerdown', 'keydown'].forEach(function(t){ document.addEventListener(t, function(){ armed = true; }, { once: true, passive: true }); });
+    function near(e){ var r = img.getBoundingClientRect(); if (!r.width) return false; var mir = getComputedStyle(img.parentNode).transform.indexOf('matrix(-1') === 0, cx = r.left + r.width * (mir ? .67 : .33), cy = r.top + r.height * .42; return Math.abs(e.clientX - cx) < 120 && Math.abs(e.clientY - cy) < 110; }
+    // снегирь лежит под текстом, поэтому нажатие ловим на странице и сверяем с его местом
+    document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('a,button,input,label,summary')) return; if (near(e)) { armed = true; last = 0; sing(); } });
+    if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)
+      document.addEventListener('pointermove', function(e){ if (armed && near(e)) sing(); }, { passive: true }); })();
 
   // «Заглянуть внутрь»: несколько страниц альбома в окне
   (function(){ var dlg = $('#peek'); if (!dlg || !dlg.showModal) { $$('.peek-btn span').forEach(function(e){ e.hidden = true; }); return; }
