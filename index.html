@@ -334,7 +334,7 @@ a{text-decoration-color:currentColor;text-decoration-thickness:1px}
 .apply-till{display:inline-block;margin:0;font:500 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;padding:11px 14px 10px;border:1.5px solid rgba(255,246,227,.55);border-radius:12px;background:transparent;color:var(--cream);transform:none}
 .cover .lede-next{margin:22px 0 0;font-size:15px;line-height:1.55;color:rgba(255,246,227,.72);max-width:32em}
 .cover .lede-next a{color:var(--cream);white-space:nowrap}
-.hero-art{position:relative;min-height:560px}
+.hero-art{position:relative;min-height:680px}
 .fan img{position:absolute;width:min(46%,250px);height:auto;border:6px solid #fff;box-shadow:0 18px 40px rgba(0,0,0,.45)}
 .fan img:nth-child(1){left:0;top:70px;transform:rotate(-9deg)}
 .fan img:nth-child(2){left:27%;top:6px;transform:rotate(-1deg)}
@@ -348,7 +348,14 @@ a{text-decoration-color:currentColor;text-decoration-thickness:1px}
 .stepper button:hover:not(:disabled){background:var(--cream);color:var(--navy)}
 .stepper button:disabled{opacity:.3;cursor:default}
 .stepper output{min-width:38px;text-align:center;font:700 26px/1 var(--display);font-variant-numeric:tabular-nums}
-.g-sum{margin:12px 0 0;font-size:14.5px;line-height:1.45;color:rgba(255,246,227,.82)}
+.g-step+.g-step{margin-top:10px}
+.g-lines{margin-top:16px;padding-top:12px;border-top:1px solid rgba(255,246,227,.3);font-size:15.5px;line-height:1.4}
+.g-lines>div{display:flex;justify-content:space-between;gap:12px;padding:3px 0;font-variant-numeric:tabular-nums}
+.g-lines>div span:last-child{font-weight:700;white-space:nowrap}
+.glass .g-lines b{display:inline;font:inherit;font-weight:700;margin:0;color:var(--yellow)}
+.g-lines .g-del{color:rgba(255,246,227,.72)}
+.g-lines .g-del span:last-child{font-weight:400}
+.g-note{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--yellow);color:var(--navy);font-size:14.5px;font-weight:600}
 .glass small{display:block;font-size:14.5px;line-height:1.45;color:rgba(255,246,227,.82)}
 
 /* полка альбомов */
@@ -430,7 +437,7 @@ footer a{color:var(--cream)}
           <a class="btn-main" id="applyBtn" href="#apply" target="_blank" rel="noopener">Подать заявку</a>
           <span class="apply-till" id="applyTill" hidden></span>
         </div>
-        <p class="lede-next only-std">Отвечаем за три дня. Оплата после одобрения, когда вы увидите свои страницы. <a id="dmBtn" href="https://ig.me/m/lingerlong.art" target="_blank" rel="noopener">Задать вопрос в Instagram</a></p>
+        <p class="lede-next only-std">Отвечаем быстро. Оплата после одобрения, когда вы увидите свои страницы. <a id="dmBtn" href="https://ig.me/m/lingerlong.art" target="_blank" rel="noopener">Задать вопрос в Instagram</a></p>
       </div>
       <div class="hero-art">
         <div class="fan" aria-hidden="true">
@@ -442,14 +449,22 @@ footer a{color:var(--cream)}
           <span class="g-lbl">Стоимость участия</span>
           <b id="stampPrice">87 BYN</b>
           <div class="g-step only-std">
-            <span id="hcLbl">Сколько страниц будет вашими</span>
+            <span id="hcLbl">Ваших страниц в альбоме</span>
             <div class="stepper" role="group" aria-labelledby="hcLbl">
               <button type="button" id="hcMinus" aria-label="Меньше страниц">−</button>
               <output id="hcN" aria-live="polite">1</output>
               <button type="button" id="hcPlus" aria-label="Больше страниц">+</button>
             </div>
           </div>
-          <p class="g-sum only-std" id="hcSum"></p>
+          <div class="g-step only-std">
+            <span id="hcLbl2">Печатных альбомов вам</span>
+            <div class="stepper" role="group" aria-labelledby="hcLbl2">
+              <button type="button" id="hcMinus2" aria-label="Меньше альбомов">−</button>
+              <output id="hcC" aria-live="polite">1</output>
+              <button type="button" id="hcPlus2" aria-label="Больше альбомов">+</button>
+            </div>
+          </div>
+          <div class="g-lines only-std" id="hcSum"></div>
           <small id="stampNote"></small>
         </div>
       </div>
@@ -788,9 +803,9 @@ footer a{color:var(--cream)}
     </section>
 
     <section class="final only-std" id="apply" aria-labelledby="applyH">
-      <h2 id="applyH">Правила понятны?</h2>
-      <p class="muted">Нажимая кнопку, вы подтверждаете, что прочитали правила и согласны с ними. В анкете отдельно отметите согласие на обработку данных, лицензию на материалы и порядок оплаты.</p>
-      <a class="btn-main" id="applyBtn2" href="#" target="_blank" rel="noopener">Согласен(на), к анкете</a>
+      <h2 id="applyH">Хотите в альбом?</h2>
+      <p class="muted">Согласие с правилами вы отмечаете в самой анкете, без него она не отправится.</p>
+      <a class="btn-main" id="applyBtn2" href="#" target="_blank" rel="noopener">Подать заявку</a>
       <p class="muted" id="applyMissing" hidden>Анкета откроется здесь после запуска набора. Пока можно написать в Telegram: <a data-k="contactMain" href="https://t.me/yuliyakobyzeva" target="_blank" rel="noopener">@yuliyakobyzeva</a>.</p>
     </section>
 
@@ -932,19 +947,26 @@ function boot(C){
   // картинка-инструкция по оплате (Настройки → PAY_GUIDE_URL)
   if (C.payGuideUrl && $('#payGuideImg')) { $('#payGuideImg').src = C.payGuideUrl; $('#payGuideLink').href = C.payGuideUrl; }
   // цена в шапке: счётчик страниц считает сумму сразу
-  var hcN = 1;
+  var hcN = 1, hcX = 0;
+  function pl(n, a, b, c){ var m = n % 10, h = n % 100; return (m === 1 && h !== 11) ? a : (m >= 2 && m <= 4 && (h < 12 || h > 14)) ? b : c; }
   function setStamp(){
-    var r = price(hcN, 0), note = $('#stampNote');
+    var r = price(hcN, hcX), note = $('#stampNote'), copies = r.copies + hcX;
     if (REG) { $('#stampPrice').textContent = (C.priceRegular || C.priceCopy) + ' BYN';
       note.textContent = 'Фиксированная стоимость для постоянных участников: до ' + C.maxPages + ' страниц, без доплаты за страницы. Доставка отдельно.'; note.hidden = false; return; }
     note.hidden = true;
-    $('#stampPrice').textContent = r.total + ' BYN'; $('#hcN').textContent = hcN;
+    $('#stampPrice').textContent = r.total + ' BYN'; $('#hcN').textContent = hcN; $('#hcC').textContent = copies;
     $('#hcMinus').disabled = hcN <= 1; $('#hcPlus').disabled = hcN >= C.maxPages;
-    var pg = hcN === 1 ? 'страница' : (hcN < 5 ? 'страницы' : 'страниц');
-    $('#hcSum').textContent = (r.copies > 1 ? 'Два печатных экземпляра' : 'Один печатный экземпляр') + ' и ' + hcN + ' ' + pg + ' в альбоме.' + (C.deliveryEuropost ? ' Доставка Европочтой: ещё ' + C.deliveryEuropost + ' BYN.' : '');
+    $('#hcMinus2').disabled = hcX <= 0; $('#hcPlus2').disabled = hcX >= 8;
+    var h = '<div><span><b>' + copies + '</b> ' + pl(copies,'альбом','альбома','альбомов') + ' × ' + C.priceCopy + '</span><span>' + (copies*C.priceCopy) + ' BYN</span></div>'
+          + '<div><span><b>' + hcN + '</b> ' + pl(hcN,'страница','страницы','страниц') + ' × ' + C.pricePage + '</span><span>' + r.pagesSum + ' BYN</span></div>';
+    if (C.deliveryEuropost) h += '<div class="g-del"><span>Доставка Европочтой, отдельно</span><span>+' + C.deliveryEuropost + ' BYN</span></div>';
+    if (hcN >= C.pagesForTwoCopies) h += '<p class="g-note">От ' + C.pagesForTwoCopies + ' страниц альбомов минимум два.</p>';
+    $('#hcSum').innerHTML = h;
   }
   $('#hcMinus').addEventListener('click', function(){ if (hcN > 1) { hcN--; setStamp(); } });
   $('#hcPlus').addEventListener('click', function(){ if (hcN < C.maxPages) { hcN++; setStamp(); } });
+  $('#hcMinus2').addEventListener('click', function(){ if (hcX > 0) { hcX--; setStamp(); } });
+  $('#hcPlus2').addEventListener('click', function(){ if (hcX < 8) { hcX++; setStamp(); } });
   setStamp();
   document.title = 'Linger Long · Правила для участников · ' + C.issue;
   $('#regTotal').textContent = $('#regTotal2').textContent = ((C.priceRegular||C.priceCopy) + (C.deliveryEuropost||0)) + ' BYN';
