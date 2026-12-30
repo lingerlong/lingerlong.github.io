@@ -650,6 +650,9 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
   .fan img:nth-child(3){right:calc(50% - var(--cw)*1.33);top:26px}
   .glass{margin-top:-34px}
 }
+/* glow: одинаковая сила света по обе стороны стыка шапки и ленты */
+.cover .glow{-webkit-mask-image:linear-gradient(#000 0,#000 calc(100% - 460px),rgba(0,0,0,.43) 100%);mask-image:linear-gradient(#000 0,#000 calc(100% - 460px),rgba(0,0,0,.43) 100%)}
+.shelf .glow{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,221,150,.258),rgba(255,236,200,.12) 45%,transparent 72%)}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -1301,12 +1304,19 @@ function boot(C){
 
   // мягкий свет за курсором в шапке и в ленте альбомов
   (function(){ if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    $$('.cover, .shelf').forEach(function(el){ var g = document.createElement('div'); g.className = 'glow'; g.setAttribute('aria-hidden', 'true'); el.insertBefore(g, el.firstChild);
-      var last = 0; el.addEventListener('pointermove', function(e){ var r = el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top; g.style.setProperty('--mx', x + 'px'); g.style.setProperty('--my', y + 'px'); g.style.opacity = '1';
+    var zones = $$('.cover, .shelf').map(function(el){ var g = document.createElement('div'); g.className = 'glow'; g.setAttribute('aria-hidden', 'true'); el.insertBefore(g, el.firstChild); return { el: el, g: g }; });
+    var last = 0, R = 420;
+    // один обработчик на страницу: свет не обрывается на стыке шапки и ленты альбомов
+    document.addEventListener('pointermove', function(e){
+      zones.forEach(function(z){ var r = z.el.getBoundingClientRect(), x = e.clientX - r.left, y = e.clientY - r.top;
+        var near = e.clientY > r.top - R && e.clientY < r.bottom + R && e.clientX > r.left - R && e.clientX < r.right + R;
+        if (!near) { z.g.style.opacity = '0'; return; }
+        z.g.style.setProperty('--mx', x + 'px'); z.g.style.setProperty('--my', y + 'px'); z.g.style.opacity = '1';
+        var inside = e.clientY >= r.top && e.clientY <= r.bottom; if (!inside) return;
         var now = Date.now(); if (now - last < 55) return; last = now; var sp = document.createElement('i'); sp.className = 'spark'; var s = 5 + Math.random() * 9;
         sp.style.cssText = 'left:' + (x + (Math.random() - .5) * 26) + 'px;top:' + (y + (Math.random() - .5) * 26) + 'px;width:' + s + 'px;height:' + s + 'px;--dx:' + ((Math.random() - .5) * 40) + 'px';
-        g.appendChild(sp); setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 900); });
-      el.addEventListener('pointerleave', function(){ g.style.opacity = '0'; }); }); })();
+        z.g.appendChild(sp); setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 900); }); });
+    document.addEventListener('pointerleave', function(){ zones.forEach(function(z){ z.g.style.opacity = '0'; }); }); })();
 
   // «Заглянуть внутрь»: несколько страниц альбома в окне
   (function(){ var dlg = $('#peek'); if (!dlg || !dlg.showModal) { $$('.peek-btn span').forEach(function(e){ e.hidden = true; }); return; }
