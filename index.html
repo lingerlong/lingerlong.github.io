@@ -1328,30 +1328,35 @@ function boot(C){
   // пасхалка: снегирь поёт, пока «солнышко» рядом (компьютер) или после нажатия на него (телефон). Сам снегирь не меняется
   (function(){ var img = $('.hero-bird img'), box = $('.hero-bird'); if (!img || !box || !window.Audio) return;
     var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var VOL = .4, a = null, armed = false, want = false, fade = 0, stopAt = 0;
-    // одна длинная чистая запись, зацикленная; грузится заранее, чтобы пение начиналось сразу
+    var VOL = .42, a = null, armed = false, target = 0, vol = 0, timer = 0, px = -9999, py = -9999, tapped = false;
+    // одна длинная запись, зацикленная; грузится заранее, чтобы пение начиналось сразу
     function get(){ if (!a) { a = new Audio(); a.preload = 'auto'; a.loop = true; a.src = 'bird-loop.mp3'; a.volume = 0; } return a; }
     if (document.readyState === 'complete') setTimeout(get, 1000); else window.addEventListener('load', function(){ setTimeout(get, 1000); });
-    function ramp(to, ms, done){ clearInterval(fade); var el = get(), from = el.volume, t0 = Date.now();
-      fade = setInterval(function(){ var k = Math.min(1, (Date.now() - t0) / ms); try { el.volume = from + (to - from) * k; } catch (e) {} if (k >= 1) { clearInterval(fade); done && done(); } }, 30); }
-    function start(){ if (!armed || want) return; want = true; var el = get(); var pr = el.play(); if (pr && pr.catch) pr.catch(function(){ want = false; }); ramp(VOL, 180); }
-    function stop(){ if (!want) return; want = false; ramp(0, 700, function(){ if (!want) { try { get().pause(); } catch (e) {} } }); }
-    function centre(){ var r = img.getBoundingClientRect(); if (!r.width) return null; var mir = getComputedStyle(box).transform.indexOf('matrix(-1') === 0; return { x: r.left + r.width * (mir ? .76 : .24), y: r.top + r.height * .2, w: r.width }; }
+    function centre(){ var r = img.getBoundingClientRect(); if (!r.width) return null; var mir = getComputedStyle(box).transform.indexOf('matrix(-1') === 0;
+      return { x: r.left + r.width * (mir ? .76 : .24), y: r.top + r.height * .2, w: r.width, seen: r.bottom > 0 && r.top < innerHeight }; }
+    // громкость растёт по мере приближения и так же плавно спадает при удалении
+    function step(){ var el = get(); vol += (target * VOL - vol) * (target * VOL > vol ? .07 : .09); if (Math.abs(target * VOL - vol) < .004) vol = target * VOL;
+      try { el.volume = Math.max(0, Math.min(1, vol)); } catch (e) {}
+      if (target > 0 && el.paused && armed) { try { el.currentTime = 0; } catch (e) {} var pr = el.play(); if (pr && pr.catch) pr.catch(function(){}); }
+      if (target === 0 && vol === 0) { if (!el.paused) el.pause(); clearInterval(timer); timer = 0; } }
+    function set(t){ target = armed ? t : 0; if (target > 0 && !timer) timer = setInterval(step, 40); }
+    function update(){ var c = centre(); if (!c || !c.seen) { tapped = false; set(0); return; }
+      if (fine) { var d = Math.hypot(px - c.x, py - c.y), far = c.w * .95, near = c.w * .34; set(d >= far ? 0 : d <= near ? 1 : (far - d) / (far - near)); }
+      else set(tapped ? 1 : 0); }
     function onBird(e){ if (e.target.closest && e.target.closest('a,button,input,label,summary')) return null; var c = centre(); if (!c) return null;
       return (Math.abs(e.clientX - c.x) > c.w * .32 || Math.abs(e.clientY - c.y) > c.w * .32) ? null : c; }
     // браузер разрешает звук только после первого нажатия на странице
-    ['pointerdown', 'keydown', 'touchstart'].forEach(function(t){ document.addEventListener(t, function(){ armed = true; get(); }, { once: true, passive: true }); });
-    // компьютер: запел, как только солнышко приблизилось; замолкает плавно, когда оно ушло
-    if (fine) { document.addEventListener('pointermove', function(e){ var c = centre(); if (!c) return; var d = Math.hypot(e.clientX - c.x, e.clientY - c.y);
-        if (d < c.w * .55) start(); else if (d > c.w * .7) stop(); }, { passive: true });
-      document.addEventListener('pointerleave', stop); window.addEventListener('blur', stop); }
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) stop(); });
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function(t){ document.addEventListener(t, function(){ armed = true; get(); update(); }, { once: true, passive: true }); });
+    if (fine) document.addEventListener('pointermove', function(e){ px = e.clientX; py = e.clientY; update(); }, { passive: true });
+    document.addEventListener('pointerleave', function(){ px = py = -9999; update(); });
+    // ушли от снегиря прокруткой — он затихает и на компьютере, и на телефоне
+    window.addEventListener('scroll', update, { passive: true }); window.addEventListener('blur', function(){ px = py = -9999; tapped = false; update(); });
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) { tapped = false; set(0); } });
     // частые нажатия на снегиря не должны выделять соседний текст
     document.addEventListener('mousedown', function(e){ if (e.detail > 1 && onBird(e)) e.preventDefault(); });
-    // нажатие на снегиря: запел; ещё раз — замолчал. На телефоне поёт около 20 секунд и затихает сам
+    // телефон: нажали на снегиря — запел, нажали ещё раз или пролистали дальше — затих
     var down = null, lastTap = 0;
-    function tap(e){ if (!onBird(e)) return; var now = Date.now(); if (now - lastTap < 300) return; lastTap = now; armed = true;
-      if (fine) { start(); return; } clearTimeout(stopAt); if (want) stop(); else { start(); stopAt = setTimeout(stop, 20000); } }
+    function tap(e){ if (!onBird(e)) return; var now = Date.now(); if (now - lastTap < 300) return; lastTap = now; armed = true; if (!fine) tapped = !tapped; else { px = e.clientX; py = e.clientY; } update(); }
     document.addEventListener('pointerdown', function(e){ down = { x: e.clientX, y: e.clientY, t: Date.now() }; }, { passive: true });
     document.addEventListener('pointerup', function(e){ if (!down) return; var ok = Math.abs(e.clientX - down.x) < 14 && Math.abs(e.clientY - down.y) < 14 && Date.now() - down.t < 800; down = null; if (ok) tap(e); }, { passive: true });
     document.addEventListener('click', function(e){ if (!onBird(e)) return; if (window.getSelection && e.detail > 1) { try { getSelection().removeAllRanges(); } catch (x) {} } tap(e); }); })();
