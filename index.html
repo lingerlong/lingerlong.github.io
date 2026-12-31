@@ -653,8 +653,12 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
 /* glow: одинаковая сила света по обе стороны стыка шапки и ленты */
 .cover .glow{-webkit-mask-image:linear-gradient(#000 0,#000 calc(100% - 460px),rgba(0,0,0,.43) 100%);mask-image:linear-gradient(#000 0,#000 calc(100% - 460px),rgba(0,0,0,.43) 100%)}
 .shelf .glow{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,221,150,.258),rgba(255,236,200,.12) 45%,transparent 72%)}
-.hero-bird img.sing{animation:birdSing .5s ease-in-out 2}@keyframes birdSing{50%{translate:0 -4px}}
 .sparks{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+.hero-bird .hb-cv{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .22s ease;pointer-events:none}
+.hero-bird img{transition:opacity .22s ease}
+.hero-bird.live .hb-cv{opacity:1}.hero-bird.live img{opacity:0}
+/* свет в ленте альбомов гаснет к её нижнему краю, без линии */
+.shelf .glow{-webkit-mask-image:linear-gradient(#000 0,#000 calc(100% - 520px),transparent calc(100% - 140px));mask-image:linear-gradient(#000 0,#000 calc(100% - 520px),transparent calc(100% - 140px))}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -1322,18 +1326,41 @@ function boot(C){
         sparks.appendChild(sp); setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 900); }); });
     document.addEventListener('pointerleave', function(){ zones.forEach(function(z){ z.g.style.opacity = '0'; }); }); })();
 
-  // снегирь поёт: на компьютере — когда «солнышко» рядом, на телефоне — по нажатию на него
-  (function(){ var img = $('.hero-bird img'); if (!img || !window.Audio) return;
-    var a = new Audio('bird-song.mp3'); a.preload = 'none'; a.volume = .35; var last = 0, armed = false;
-    function sing(){ var now = Date.now(); if (now - last < 6000) return; last = now; try { a.currentTime = 0; } catch (e) {}
-      var p = a.play(); if (p && p.catch) p.catch(function(){ last = 0; }); img.classList.remove('sing'); void img.offsetWidth; img.classList.add('sing'); }
+  // снегирь: тянется к «солнышку» и поёт. На компьютере — по курсору, на телефоне — по нажатию
+  (function(){ var img = $('.hero-bird img'), box = $('.hero-bird'); if (!img || !box || !window.Audio) return;
+    var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
+    var FW = 600, FH = 447, COLS = 7, TURN = 13, SING0 = 13, SINGN = 29, SONGS = 9;
+    var cv = document.createElement('canvas'); cv.width = FW; cv.height = FH; cv.className = 'hb-cv'; cv.setAttribute('aria-hidden', 'true'); box.appendChild(cv);
+    var ctx = cv.getContext('2d'), sheet = null, loading = false, ready = false;
+    var p = 0, target = 0, singing = false, singT = 0, singEnd = 0, cool = 0, armed = false, lastSong = -1, raf = 0, shown = -1, audio = null;
+    function load(cb){ if (ready) { cb && cb(); return; } if (loading) return; loading = true; sheet = new Image();
+      sheet.onload = function(){ ready = true; cb && cb(); kick(); }; sheet.onerror = function(){ loading = false; }; sheet.src = 'bird-sing.webp'; }
+    function draw(k){ if (!ready || k === shown) return; shown = k; ctx.clearRect(0, 0, FW, FH); ctx.drawImage(sheet, (k % COLS) * FW, Math.floor(k / COLS) * FH, FW, FH, 0, 0, FW, FH); }
+    function song(){ if (!armed) return 2400; var k; do { k = 1 + Math.floor(Math.random() * SONGS); } while (k === lastSong); lastSong = k;
+      try { if (audio) audio.pause(); audio = new Audio('bird-song-' + k + '.mp3'); audio.volume = .35; var pr = audio.play(); if (pr && pr.catch) pr.catch(function(){}); } catch (e) {}
+      return 2400; }
+    function startSing(){ var now = performance.now(); if (singing || now < cool || !ready) return; singing = true; singT = now; singEnd = now + song(); }
+    function tick(now){ raf = 0; p += (target - p) * .16; if (Math.abs(target - p) < .004) p = target;
+      if (singing) { if (now > singEnd) { singing = false; cool = now + 1500; }
+        else { var n = Math.floor((now - singT) / 83) % (2 * SINGN - 2); draw(SING0 + (n < SINGN ? n : 2 * SINGN - 2 - n)); } }
+      if (!singing) draw(Math.round(p * (TURN - 1)));
+      var on = ready && (singing || p > .03); box.classList.toggle('live', on);
+      if (singing || p !== target || on) kick(); }
+    function kick(){ if (!raf) raf = requestAnimationFrame(tick); }
+    function centre(){ var r = img.getBoundingClientRect(); if (!r.width) return null; var mir = getComputedStyle(box).transform.indexOf('matrix(-1') === 0; return { x: r.left + r.width * (mir ? .76 : .24), y: r.top + r.height * .2, w: r.width }; }
     // браузер разрешает звук только после первого нажатия на странице
     ['pointerdown', 'keydown'].forEach(function(t){ document.addEventListener(t, function(){ armed = true; }, { once: true, passive: true }); });
-    function near(e){ var r = img.getBoundingClientRect(); if (!r.width) return false; var mir = getComputedStyle(img.parentNode).transform.indexOf('matrix(-1') === 0, cx = r.left + r.width * (mir ? .67 : .33), cy = r.top + r.height * .42; return Math.abs(e.clientX - cx) < 120 && Math.abs(e.clientY - cy) < 110; }
+    if (fine) document.addEventListener('pointermove', function(e){ var c = centre(); if (!c) return; var d = Math.hypot(e.clientX - c.x, e.clientY - c.y), far = c.w * 1.35, close = c.w * .42;
+      if (d < far * 1.2) load(); target = d >= far ? 0 : d <= close ? 1 : (far - d) / (far - close);
+      if (d < c.w * .3) startSing(); kick(); }, { passive: true });
+    function onBird(e){ if (e.target.closest && e.target.closest('a,button,input,label,summary')) return null; var c = centre(); if (!c) return null;
+      return (Math.abs(e.clientX - c.x) > c.w * .3 || Math.abs(e.clientY - c.y) > c.w * .3) ? null : c; }
+    // частые нажатия на снегиря не должны выделять соседний текст
+    document.addEventListener('mousedown', function(e){ if (e.detail > 1 && onBird(e)) e.preventDefault(); });
     // снегирь лежит под текстом, поэтому нажатие ловим на странице и сверяем с его местом
-    document.addEventListener('click', function(e){ if (e.target.closest && e.target.closest('a,button,input,label,summary')) return; if (near(e)) { armed = true; last = 0; sing(); } });
-    if (window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches)
-      document.addEventListener('pointermove', function(e){ if (armed && near(e)) sing(); }, { passive: true }); })();
+    document.addEventListener('click', function(e){ var c = onBird(e); if (!c) return; if (window.getSelection && e.detail > 1) { try { getSelection().removeAllRanges(); } catch (x) {} }
+      armed = true;
+      load(function(){ target = 1; kick(); setTimeout(function(){ cool = 0; startSing(); kick(); if (!fine) setTimeout(function(){ target = 0; kick(); }, 2700); }, 380); }); }); })();
 
   // «Заглянуть внутрь»: несколько страниц альбома в окне
   (function(){ var dlg = $('#peek'); if (!dlg || !dlg.showModal) { $$('.peek-btn span').forEach(function(e){ e.hidden = true; }); return; }
