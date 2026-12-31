@@ -658,6 +658,8 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
 .shelf .glow{-webkit-mask-image:linear-gradient(#000 0,#000 calc(100% - 520px),transparent calc(100% - 140px));mask-image:linear-gradient(#000 0,#000 calc(100% - 520px),transparent calc(100% - 140px))}
 /* тени альбомов не обрезаются нижним краем ленты */
 .shelf-row{padding-bottom:110px;margin-bottom:-64px}
+.bird-hint{position:absolute;left:36%;top:-3%;font:italic 500 14px/1 Lora,Georgia,serif;color:#1E2A57;background:rgba(255,250,240,.92);padding:7px 12px 8px;border-radius:999px;box-shadow:0 4px 14px rgba(30,42,87,.18);white-space:nowrap;opacity:0;translate:0 6px;transition:opacity .25s ease,translate .25s ease;pointer-events:none}
+.bird-hint.on{opacity:1;translate:0 0}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -1325,22 +1327,39 @@ function boot(C){
         sparks.appendChild(sp); setTimeout(function(){ if (sp.parentNode) sp.parentNode.removeChild(sp); }, 900); }); });
     document.addEventListener('pointerleave', function(){ zones.forEach(function(z){ z.g.style.opacity = '0'; }); }); })();
 
-  // снегирь поёт разными фразами: на компьютере — когда «солнышко» рядом, на телефоне — по нажатию. Сам снегирь не меняется
+  // снегирь поёт разными голосами: на компьютере — когда «солнышко» рядом, на телефоне — по нажатию. Сам снегирь не меняется
   (function(){ var img = $('.hero-bird img'), box = $('.hero-bird'); if (!img || !box || !window.Audio) return;
     var fine = window.matchMedia && matchMedia('(hover: hover) and (pointer: fine)').matches;
-    var SONGS = 9, armed = false, lastSong = -1, cool = 0, audio = null;
-    function sing(){ var now = Date.now(); if (!armed || now < cool) return; cool = now + 4000; var k; do { k = 1 + Math.floor(Math.random() * SONGS); } while (k === lastSong); lastSong = k;
-      try { if (audio) audio.pause(); audio = new Audio('bird-song-' + k + '.mp3'); audio.volume = .35; var pr = audio.play(); if (pr && pr.catch) pr.catch(function(){ cool = 0; }); } catch (e) {} }
+    var SONGS = 9, pool = [], armed = false, last = -1, cur = null, inside = false, nextOk = 0, stay = 0;
+    // все голоса подгружаются заранее, чтобы пение начиналось сразу, без задержки
+    function preload(){ if (pool.length) return; for (var i = 1; i <= SONGS; i++) { var a = new Audio(); a.preload = 'auto'; a.src = 'bird-song-' + i + '.mp3'; a.volume = .35; pool.push(a); } }
+    if (document.readyState === 'complete') setTimeout(preload, 1200); else window.addEventListener('load', function(){ setTimeout(preload, 1200); });
+    function sing(force){ var now = Date.now(); if (!armed) return; if (!force && (now < nextOk || (cur && !cur.paused && !cur.ended))) return; preload();
+      var k; do { k = Math.floor(Math.random() * SONGS); } while (k === last); last = k;
+      try { if (cur) { cur.pause(); } cur = pool[k]; cur.currentTime = 0; var pr = cur.play(); if (pr && pr.catch) pr.catch(function(){ nextOk = 0; }); } catch (e) {}
+      nextOk = now + 3200; }
     function centre(){ var r = img.getBoundingClientRect(); if (!r.width) return null; var mir = getComputedStyle(box).transform.indexOf('matrix(-1') === 0; return { x: r.left + r.width * (mir ? .76 : .24), y: r.top + r.height * .2, w: r.width }; }
     function onBird(e){ if (e.target.closest && e.target.closest('a,button,input,label,summary')) return null; var c = centre(); if (!c) return null;
-      return (Math.abs(e.clientX - c.x) > c.w * .3 || Math.abs(e.clientY - c.y) > c.w * .3) ? null : c; }
+      return (Math.abs(e.clientX - c.x) > c.w * .32 || Math.abs(e.clientY - c.y) > c.w * .32) ? null : c; }
     // браузер разрешает звук только после первого нажатия на странице
-    ['pointerdown', 'keydown'].forEach(function(t){ document.addEventListener(t, function(){ armed = true; }, { once: true, passive: true }); });
-    if (fine) document.addEventListener('pointermove', function(e){ var c = centre(); if (c && Math.hypot(e.clientX - c.x, e.clientY - c.y) < c.w * .3) sing(); }, { passive: true });
+    ['pointerdown', 'keydown', 'touchstart'].forEach(function(t){ document.addEventListener(t, function(){ armed = true; preload(); }, { once: true, passive: true }); });
+    // компьютер: поёт, как только солнышко подошло, и снова — если оно осталось рядом
+    // пока человек ни разу не нажал на страницу, браузер звук не даст — показываем рядом подсказку «нажмите — спою»
+    var hint = null; if (fine) { hint = document.createElement('span'); hint.className = 'bird-hint'; hint.textContent = '♪ нажмите — спою'; hint.setAttribute('aria-hidden', 'true'); box.appendChild(hint); }
+    if (fine) document.addEventListener('pointermove', function(e){ var c = centre(); var near = !!c && Math.hypot(e.clientX - c.x, e.clientY - c.y) < c.w * .32;
+      if (hint) hint.classList.toggle('on', near && !armed);
+      if (near) sing(!inside && Date.now() > nextOk - 2200);
+      // солнышко осталось рядом и не двигается — снегирь всё равно запоёт снова после паузы
+      if (near && !stay) stay = setInterval(function(){ sing(false); }, 600); if (!near && stay) { clearInterval(stay); stay = 0; }
+      inside = near; }, { passive: true });
     // частые нажатия на снегиря не должны выделять соседний текст
     document.addEventListener('mousedown', function(e){ if (e.detail > 1 && onBird(e)) e.preventDefault(); });
-    // снегирь лежит под текстом, поэтому нажатие ловим на странице и сверяем с его местом
-    document.addEventListener('click', function(e){ if (!onBird(e)) return; if (window.getSelection && e.detail > 1) { try { getSelection().removeAllRanges(); } catch (x) {} } armed = true; cool = 0; sing(); }); })();
+    // телефон: каждое нажатие — сразу новая фраза. На айфоне click по картинке до страницы не доходит, поэтому слушаем касание
+    var down = null, lastTap = 0;
+    function tap(e){ if (!onBird(e)) return; var now = Date.now(); if (now - lastTap < 300) return; lastTap = now; armed = true; if (hint) hint.classList.remove('on'); sing(true); }
+    document.addEventListener('pointerdown', function(e){ down = { x: e.clientX, y: e.clientY, t: Date.now() }; }, { passive: true });
+    document.addEventListener('pointerup', function(e){ if (!down) return; var ok = Math.abs(e.clientX - down.x) < 14 && Math.abs(e.clientY - down.y) < 14 && Date.now() - down.t < 800; down = null; if (ok) tap(e); }, { passive: true });
+    document.addEventListener('click', function(e){ if (!onBird(e)) return; if (window.getSelection && e.detail > 1) { try { getSelection().removeAllRanges(); } catch (x) {} } tap(e); }); })();
 
   // «Заглянуть внутрь»: несколько страниц альбома в окне
   (function(){ var dlg = $('#peek'); if (!dlg || !dlg.showModal) { $$('.peek-btn span').forEach(function(e){ e.hidden = true; }); return; }
