@@ -676,10 +676,19 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
 @keyframes dmPulse{0%,100%{box-shadow:0 0 0 0 rgba(35,47,92,0)}50%{box-shadow:0 0 0 7px rgba(35,47,92,.1)}}
 .hero-more i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(5px)}}
-.more{position:relative;overflow:hidden;background:var(--navy);color:#EEF3FA;padding:34px 0 64px;margin-bottom:-1px}
+.night{position:relative;background:var(--navy)}
+.night>.glow{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,221,150,.258),rgba(255,236,200,.12) 45%,transparent 72%);-webkit-mask-image:linear-gradient(#000 0,#000 calc(100% - 520px),transparent calc(100% - 140px));mask-image:linear-gradient(#000 0,#000 calc(100% - 520px),transparent calc(100% - 140px))}
+.night>.more,.night>.shelf{background:transparent}
+.more{position:relative;overflow:hidden;color:#EEF3FA;padding:34px 0 64px}
+.shelf-nav{display:flex;align-items:center;gap:10px;margin-top:18px}
+.shelf-nav span{font:500 14px/1 var(--display);letter-spacing:.1em;text-transform:uppercase;color:rgba(238,243,250,.75);margin-right:4px}
+.shelf-nav button{width:44px;height:44px;border-radius:50%;border:1.5px solid rgba(255,246,227,.6);background:none;color:var(--cream);font:500 20px/1 var(--display);cursor:pointer;transition:background .15s,color .15s,opacity .2s}
+.shelf-nav button:hover:not([disabled]){background:var(--cream);color:var(--navy)}
+.shelf-nav button[disabled]{opacity:.3;cursor:default}
+.shelf-nav .sh-next:not([disabled]){animation:shNudge 1.8s ease-in-out infinite}
+@keyframes shNudge{50%{transform:translateX(5px)}}
 .more .wrap{position:relative;z-index:1}
 .more .snow .fl{opacity:.5;filter:none}
-.more .glow{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,221,150,.258),rgba(255,236,200,.12) 45%,transparent 72%)}
 .more h2{font:700 clamp(28px,4.2vw,46px)/1 var(--display);text-transform:uppercase;margin:0 0 12px;color:var(--cream)}
 .more .sub{margin:0 0 34px;font-size:17px;max-width:34em;color:rgba(238,243,250,.78)}
 .more-blk{scroll-margin-top:24px}
@@ -770,7 +779,7 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
   .hero-punch{margin-top:20px}
   .hero-act .hero-more{width:100%;justify-content:center}
 }
-@media (prefers-reduced-motion:reduce){.rv,.rv .gt{opacity:1;transform:none;transition:none}.anim,.hero-punch,.hero-say{animation:none}.hero-punch span{animation:none;background-size:100% 100%}.hero-more i{animation:none}}
+@media (prefers-reduced-motion:reduce){.shelf-nav .sh-next{animation:none!important}.rv,.rv .gt{opacity:1;transform:none;transition:none}.anim,.hero-punch,.hero-say{animation:none}.hero-punch span{animation:none;background-size:100% 100%}.hero-more i{animation:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -829,6 +838,7 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
   </div>
 </header>
 
+<div class="night">
 <section class="more" id="more" aria-label="Что вы получаете и как это проходит">
   <div class="snow" aria-hidden="true"></div>
   <div class="wrap">
@@ -856,6 +866,7 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
   <div class="wrap">
     <h2 id="shelfH">Альбомы, которые мы напечатали</h2>
     <p>У каждого своя тема и свои люди. «Сидзима» будет следующим.</p>
+    <div class="shelf-nav"><span>Листайте вбок</span><button type="button" class="sh-prev" aria-label="Назад" disabled>←</button><button type="button" class="sh-next" aria-label="Дальше">→</button></div>
   </div>
   <div class="shelf-row" tabindex="0" aria-label="Обложки прошлых альбомов"><button type="button" class="peek-btn" data-peek="8" data-n="5"><img src="cover-8.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Гнездо»"><span>Полистать</span></button><button type="button" class="peek-btn" data-peek="3" data-n="4"><img src="cover-3.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Rolling Stone»"><span>Полистать</span></button><button type="button" class="peek-btn" data-peek="9" data-n="3"><img src="cover-9.jpg" width="560" height="792" loading="lazy" alt="Обложка альбома «Звёздная пыль»"><span>Полистать</span></button><img src="cover-7.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Прощай, былое»"><img src="cover-6.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пронзительно»"><img src="cover-5.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Грозы и грёзы»"><img src="cover-4.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Начало»"><img src="cover-2.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Slow Art»"><img src="cover-1.jpg" width="560" height="800" loading="lazy" alt="Обложка альбома «Пробуждение»"></div>
   <div class="book-wrap" id="bookWrap" hidden>
@@ -866,6 +877,7 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
     <div class="book-stage" id="bookStage"></div>
   </div>
 </section>
+</div>
 
 <dialog id="peek" aria-label="Страницы альбома">
   <button type="button" class="peek-x" aria-label="Закрыть">×</button>
@@ -1447,7 +1459,7 @@ function boot(C){
 
   // мягкий свет за курсором в шапке и в ленте альбомов
   (function(){ if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    var zones = $$('.cover, .more, .shelf').map(function(el){ var g = document.createElement('div'); g.className = 'glow'; g.setAttribute('aria-hidden', 'true'); el.insertBefore(g, el.firstChild); return { el: el, g: g }; });
+    var zones = $$('.cover, .night').map(function(el){ var g = document.createElement('div'); g.className = 'glow'; g.setAttribute('aria-hidden', 'true'); el.insertBefore(g, el.firstChild); return { el: el, g: g }; });
     var last = 0, R = 420;
     // искры живут в одном слое поверх страницы, поэтому не обрезаются на границе блоков
     var sparks = document.createElement('div'); sparks.className = 'sparks'; sparks.setAttribute('aria-hidden', 'true'); document.body.appendChild(sparks);
@@ -1677,6 +1689,11 @@ function boot(C){
     var curQ = function(){ for (var k = 0; k < qb.length; k++) if (qb[k].classList.contains('on')) return k; return 0; };
     if (narrow.addEventListener) narrow.addEventListener('change', function(){ place(qb[curQ()]); });
     ans(0, true); }
+  var row = document.querySelector('.shelf-row'), sp = document.querySelector('.sh-prev'), sn = document.querySelector('.sh-next');
+  if (row && sp && sn) { var upd = function(){ sp.disabled = row.scrollLeft < 8; sn.disabled = row.scrollLeft > row.scrollWidth - row.clientWidth - 8; };
+    sp.addEventListener('click', function(){ row.scrollBy({ left: -row.clientWidth * .7, behavior: 'smooth' }); });
+    sn.addEventListener('click', function(){ row.scrollBy({ left: row.clientWidth * .7, behavior: 'smooth' }); });
+    row.addEventListener('scroll', upd, { passive: true }); window.addEventListener('resize', upd); setTimeout(upd, 400); }
   var rv = [].slice.call(M.querySelectorAll('.rv'));
   if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .12 });
     rv.forEach(function(x){ io.observe(x); }); } else rv.forEach(function(x){ x.classList.add('in'); });
