@@ -658,6 +658,107 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
 .shelf .glow{-webkit-mask-image:linear-gradient(#000 0,#000 calc(100% - 520px),transparent calc(100% - 140px));mask-image:linear-gradient(#000 0,#000 calc(100% - 520px),transparent calc(100% - 140px))}
 /* тени альбомов не обрезаются нижним краем ленты */
 .shelf-row{padding-bottom:110px;margin-bottom:-64px}
+
+/* ── 01.01.2027: шапка «с альбома всё только начинается», блоки «что вы получаете», «ваши шаги», «а что, если» ── */
+.cover .lede{max-width:27em}
+.hero-punch{margin:26px 0 10px;font:700 clamp(24px,2.7vw,34px)/1.14 var(--display);text-transform:uppercase;color:var(--navy);max-width:13em;animation:pageIn .6s .1s both}
+.hero-punch span{background:linear-gradient(transparent 58%,var(--yellow) 58%,var(--yellow) 94%,transparent 94%) no-repeat;background-size:0% 100%;animation:hlIn .9s .5s forwards;padding:0 .1em;margin:0 -.1em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+@keyframes hlIn{to{background-size:100% 100%}}
+.hero-say{margin:0;font-size:clamp(16px,1.5vw,18px);line-height:1.55;max-width:29em;animation:pageIn .6s .25s both}
+.hero-more{display:inline-flex;align-items:center;gap:8px;font:700 15px/1 var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--navy);text-decoration:none;padding:12px 2px;border-bottom:2px solid var(--navy)}
+.hero-more i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
+@keyframes nudge{50%{transform:translateY(5px)}}
+.more{position:relative;overflow:hidden;background:var(--navy);color:#EEF3FA;padding:34px 0 64px;margin-bottom:-1px}
+.more .wrap{position:relative;z-index:1}
+.more .snow .fl{opacity:.5;filter:none}
+.more .glow{background:radial-gradient(300px circle at var(--mx,50%) var(--my,50%),rgba(255,221,150,.258),rgba(255,236,200,.12) 45%,transparent 72%)}
+.more h2{font:700 clamp(28px,4.2vw,46px)/1 var(--display);text-transform:uppercase;margin:0 0 12px;color:var(--cream)}
+.more .sub{margin:0 0 34px;font-size:17px;max-width:34em;color:rgba(238,243,250,.78)}
+.more-blk{scroll-margin-top:24px}
+.more-blk+.more-blk{margin-top:96px}
+.rv{opacity:0;transform:translateY(22px);transition:opacity .6s ease,transform .6s ease}
+.rv.in{opacity:1;transform:none}
+.mg{background:rgba(255,246,227,.075);border:1px solid rgba(255,246,227,.22);border-radius:22px;color:var(--cream);box-shadow:0 20px 50px rgba(0,0,0,.22)}
+.gets-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;align-items:start}
+.gt{padding:24px 24px 22px;cursor:pointer;text-align:left;font:inherit;width:100%;display:block;transition:transform .25s,background .3s,box-shadow .3s}
+.gt:hover{transform:translateY(-4px);background:rgba(255,246,227,.11)}
+.gt.open{background:rgba(255,246,227,.14);box-shadow:0 26px 60px rgba(0,0,0,.3)}
+.gt-h{display:flex;align-items:center;gap:16px}
+.gt-ic{flex:none;width:52px;height:52px;border-radius:16px;background:rgba(246,207,99,.16);display:grid;place-items:center;color:var(--yellow);transition:background .3s,color .3s,transform .4s cubic-bezier(.3,1.6,.5,1)}
+.gt.open .gt-ic{background:var(--yellow);color:var(--navy);transform:rotate(-6deg) scale(1.06)}
+.gt-ic svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.gt-t{flex:1;font:700 21px/1.12 var(--display);text-transform:uppercase;letter-spacing:.02em;color:var(--cream)}
+.gt-x{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid rgba(255,246,227,.5);position:relative;transition:transform .35s}
+.gt-x::before,.gt-x::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.8px;background:var(--cream);translate:-50% -50%}
+.gt-x::after{rotate:90deg;transition:rotate .35s}
+.gt.open .gt-x{transform:rotate(180deg)}
+.gt.open .gt-x::after{rotate:0deg}
+.gt-b{display:grid;grid-template-rows:0fr;transition:grid-template-rows .45s ease}
+.gt.open .gt-b{grid-template-rows:1fr}
+.gt-b>span{display:block;overflow:hidden}
+.gt-b .gt-p{display:block;margin:18px 0 2px;font-size:17px;line-height:1.55;color:rgba(255,246,227,.94);opacity:0;transform:translateY(8px);transition:opacity .4s .12s,transform .4s .12s;max-width:none}
+.gt.open .gt-b .gt-p{opacity:1;transform:none}
+.rv .gt{opacity:0;transform:translateY(20px)}
+.rv.in .gt{opacity:1;transform:none;transition:opacity .5s,transform .5s,background .3s,box-shadow .3s}
+.rv.in .gt:hover{transform:translateY(-4px)}
+.rv.in .gt:nth-child(2){transition-delay:.07s}.rv.in .gt:nth-child(3){transition-delay:.14s}.rv.in .gt:nth-child(4){transition-delay:.21s}.rv.in .gt:nth-child(5){transition-delay:.28s}.rv.in .gt:nth-child(6){transition-delay:.35s}
+.way-line{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));margin:0 0 26px;padding-top:12px}
+.way-dot{background:none;border:0;color:var(--cream);cursor:pointer;padding:0 4px;text-align:center;position:relative;font:inherit}
+.way-dot::before,.way-dot::after{content:"";position:absolute;top:27px;right:50%;width:100%;height:3px;border-radius:2px}
+.way-dot::before{background:rgba(255,246,227,.16)}
+.way-dot::after{background:var(--yellow);transform:scaleX(0);transform-origin:left;transition:transform .45s ease}
+.way-dot.done::after,.way-dot.on::after{transform:scaleX(1)}
+.way-dot:first-child::before,.way-dot:first-child::after{display:none}
+.way-dot i{position:relative;z-index:1;display:grid;place-items:center;width:56px;height:56px;margin:0 auto 12px;border-radius:50%;border:2px solid rgba(255,246,227,.4);background:var(--navy);font:700 24px/1 var(--display);font-style:normal;transition:transform .3s cubic-bezier(.3,1.6,.5,1),background .3s,border-color .3s,color .3s,box-shadow .3s}
+.way-dot:hover i{transform:translateY(-3px)}
+.way-dot.done i{border-color:var(--yellow);color:var(--yellow)}
+.way-dot.on i{background:var(--yellow);border-color:var(--yellow);color:var(--navy);transform:scale(1.16);box-shadow:0 10px 24px rgba(0,0,0,.3)}
+.way-dot span{display:block;font:700 15px/1.15 var(--display);text-transform:uppercase;letter-spacing:.04em;opacity:.55;transition:opacity .3s}
+.way-dot.on span{opacity:1;color:var(--yellow)}
+.way-panel{position:relative;overflow:hidden;padding:30px 34px 26px;min-height:230px;display:flex;flex-direction:column}
+.way-num{position:absolute;right:26px;bottom:-46px;font:700 260px/1 var(--display);color:rgba(255,246,227,.07);pointer-events:none}
+.way-body{position:relative;display:flex;flex-direction:column;flex:1}
+.anim{animation:pageIn .4s both}
+.way-panel small,.wi-a small{display:block;font:500 14px/1.2 var(--display);text-transform:uppercase;letter-spacing:.1em;color:rgba(255,246,227,.7);margin-bottom:10px}
+.way-panel b,.wi-a b{display:block;font:700 clamp(24px,3vw,36px)/1.08 var(--display);text-transform:uppercase;color:var(--yellow);margin-bottom:12px}
+.way-panel p,.wi-a p{margin:0 0 22px;font-size:18px;line-height:1.55;max-width:36em;color:rgba(255,246,227,.95)}
+.way-nav{margin-top:auto;display:flex;gap:10px}
+.way-nav button{font:700 15px/1 var(--display);text-transform:uppercase;letter-spacing:.06em;padding:14px 22px 13px;border-radius:12px;border:1.5px solid rgba(255,246,227,.6);background:none;color:var(--cream);cursor:pointer;transition:transform .15s,background .15s}
+.way-nav button:hover:not([disabled]){transform:translateY(-2px)}
+.way-nav button.next{background:var(--yellow);border-color:var(--yellow);color:var(--navy);box-shadow:0 5px 0 rgba(0,0,0,.28)}
+.way-nav button[disabled]{opacity:.3;cursor:default}
+.wi-grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:26px;align-items:start}
+.wi-q{display:grid;gap:10px}
+.wi-q button{text-align:left;font:700 17px/1.2 var(--display);text-transform:uppercase;letter-spacing:.03em;padding:15px 44px 14px 20px;border-radius:14px;border:1.5px solid rgba(255,246,227,.28);background:rgba(255,246,227,.06);color:var(--cream);cursor:pointer;position:relative;transition:transform .2s,background .2s,color .2s,border-color .2s,box-shadow .2s}
+.wi-q button::after{content:"\2192";position:absolute;right:18px;top:50%;translate:0 -50%;font:500 20px/1 var(--display);opacity:.45;transition:transform .2s,opacity .2s}
+.wi-q button:hover{background:rgba(255,246,227,.14);transform:translateX(4px)}
+.wi-q button.on{background:var(--yellow);color:var(--navy);border-color:var(--yellow);box-shadow:0 10px 24px rgba(0,0,0,.3);transform:translateX(8px)}
+.wi-q button.on::after{opacity:1;transform:translateX(4px)}
+.wi-a{padding:32px 34px 14px;position:sticky;top:20px;min-height:250px}
+@media (max-width:980px){.gets-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+  .more{padding:26px 0 52px}
+  .more-blk+.more-blk{margin-top:68px}
+  .wi-grid{grid-template-columns:1fr;gap:12px}
+  .wi-a{position:static;min-height:0;padding:22px 20px 6px}
+  .wi-q button:hover,.wi-q button.on{transform:none}
+  .way-line{grid-template-columns:repeat(6,92px);overflow-x:auto;margin-inline:-16px;padding-inline:16px;scrollbar-width:none}
+  .way-line::-webkit-scrollbar{display:none}
+  .way-dot i{width:48px;height:48px;font-size:21px}
+  .way-dot::before,.way-dot::after{top:23px}
+  .way-dot span{font-size:13px}
+  .way-panel{padding:22px 20px 20px;min-height:0}
+  .way-num{font-size:150px;right:10px;bottom:-26px}
+  .way-panel p,.wi-a p{font-size:17px}
+}
+@media (max-width:640px){
+  .gets-grid{grid-template-columns:1fr;gap:12px}
+  .gt{padding:18px 18px 16px}
+  .gt-ic{width:44px;height:44px;border-radius:13px}
+  .gt-t{font-size:19px}
+  .hero-punch{margin-top:20px}
+}
+@media (prefers-reduced-motion:reduce){.rv,.rv .gt{opacity:1;transform:none;transition:none}.anim,.hero-punch,.hero-say{animation:none}.hero-punch span{animation:none;background-size:100% 100%}.hero-more i{animation:none}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js" defer></script>
 </head>
@@ -672,11 +773,14 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
         <div class="mast" aria-label="Linger long"><span class="slab">LINGER</span><span class="script">long</span></div>
         <div class="handle" id="handle"><span>проект творцов современности</span><i aria-hidden="true"> · </i><span>альбом для участников</span></div>
         <h1 id="issueTitle">Альбом «Сидзима»</h1>
-        <p class="lede">Печатный альбом поэтов, писателей, художников, фотографов и мастеров Беларуси. У вас в нём свои страницы: портрет, интервью, ваши работы и QR‑код, по которому вы сами читаете свои стихи или рассказ.</p>
+        <p class="lede">Печатный альбом поэтов, писателей, художников, фотографов и мастеров Беларуси.</p>
+        <p class="hero-punch"><span>С альбома всё только начинается</span></p>
+        <p class="hero-say">Стать участником: это первый шаг. Дальше о вас узнают такие же неравнодушные люди: у нас сильное творческое сообщество по всей Беларуси.</p>
         
         <div class="hero-act">
           <a class="btn-main" id="applyBtn" href="#apply" target="_blank" rel="noopener">Подать заявку</a>
           <span class="apply-till" id="applyTill" hidden></span>
+          <a class="hero-more" href="#gets">Что вы получаете <i aria-hidden="true">↓</i></a>
         </div>
         <p class="lede-next">Отвечаем быстро. Сейчас платить ничего не нужно: оплата только в конце января, после того как мы согласуем с вами ваши страницы. <a id="dmBtn" href="https://ig.me/m/lingerlong.art" target="_blank" rel="noopener">Задать вопрос в Instagram</a></p>
       </div>
@@ -712,6 +816,28 @@ footer .wrap>div:nth-child(1) a::after,footer .wrap>div:nth-child(2) a::after{co
     </div>
   </div>
 </header>
+
+<section class="more" id="more" aria-label="Что вы получаете и как это проходит">
+  <div class="snow" aria-hidden="true"></div>
+  <div class="wrap">
+    <div class="more-blk rv" id="gets">
+      <h2>Что вы получаете</h2>
+      <p class="sub">Печатный альбом и ещё пять вещей. Нажмите на карточку.</p>
+      <div class="gets-grid"><button type="button" class="gt mg open" aria-expanded="true"><span class="gt-h"><span class="gt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2V5zM8 7h7M8 11h7"/></svg></span><span class="gt-t">Свои страницы<br>в альбоме</span><span class="gt-x" aria-hidden="true"></span></span><span class="gt-b"><span><span class="gt-p">Портрет, интервью и ваши работы в оформлении, которое мы делаем под вас.</span></span></span></button><button type="button" class="gt mg" aria-expanded="false"><span class="gt-h"><span class="gt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h2M7 8v8M11 5v14M15 9v6M19 11v2"/></svg></span><span class="gt-t">Оживляем<br>ваши строки</span><span class="gt-x" aria-hidden="true"></span></span><span class="gt-b"><span><span class="gt-p">Пишете стихи или рассказы? Вы читаете их вслух, а мы пишем под них музыку и делаем видео: монтируем из ваших работ или создаём видеоряд с помощью нейросети. В альбоме будет QR на это видео.</span></span></span></button><button type="button" class="gt mg" aria-expanded="false"><span class="gt-h"><span class="gt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z"/></svg></span><span class="gt-t">Посты и рилс<br>о вас</span><span class="gt-x" aria-hidden="true"></span></span><span class="gt-b"><span><span class="gt-p">Готовим совместные посты и рилс сами и рассказываем о вас и ваших работах в Instagram @lingerlong.art.</span></span></span></button><button type="button" class="gt mg" aria-expanded="false"><span class="gt-h"><span class="gt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h3v3h-3zM20 17v3h-3"/></svg></span><span class="gt-t">QR на ваш<br>профиль</span><span class="gt-x" aria-hidden="true"></span></span><span class="gt-b"><span><span class="gt-p">Рядом с вашими работами стоит QR: по нему человек сразу попадает в ваш Instagram или на ваш канал в Telegram.</span></span></span></button><button type="button" class="gt mg" aria-expanded="false"><span class="gt-h"><span class="gt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4"/></svg></span><span class="gt-t">Рассказ о ваших<br>событиях</span><span class="gt-x" aria-hidden="true"></span></span><span class="gt-b"><span><span class="gt-p">Выставка, поэтический вечер, концерт, спектакль, выход книги: расскажем об этом у себя, чтобы к вам пришли.</span></span></span></button><button type="button" class="gt mg" aria-expanded="false"><span class="gt-h"><span class="gt-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="9" r="3"/><circle cx="17" cy="10" r="2.2"/><path d="M3 19c.6-3 3-5 6-5s5.400 2 6 5M15.500 14.500c2.400 0 4.200 1.500 4.800 4"/></svg></span><span class="gt-t">Творческое<br>сообщество</span><span class="gt-x" aria-hidden="true"></span></span><span class="gt-b"><span><span class="gt-p">Знакомим участников друг с другом и сами стараемся бывать на ваших вечерах и выставках.</span></span></span></button></div>
+    </div>
+    <div class="more-blk rv" id="way">
+      <h2>Ваши шаги</h2>
+      <p class="sub">От анкеты до альбома в руках. Нажимайте на шаги.</p>
+      <div class="way-line"><button type="button" class="way-dot" data-h="Заполняете анкету" data-p="Нажимаете «Подать заявку» и заполняете анкету: ваши ФИО, адрес, куда прислать альбом, email и ник в Telegram."><i>1</i><span>Анкета</span></button><button type="button" class="way-dot" data-h="Получаете письмо" data-p="После анкеты вам на почту приходит письмо. В нём две ссылки: на канал участников альбома и на Telegram-бота, через которого вы будете присылать файлы."><i>2</i><span>Письмо</span></button><button type="button" class="way-dot" data-h="Отвечаете на вопросы" data-p="Мы готовим вопросы лично для вас и присылаем ссылку. Открываете её в браузере и отвечаете, когда удобно. К каждому вопросу есть подсказка. Из ваших ответов мы соберём текст о вас."><i>3</i><span>Интервью</span></button><button type="button" class="way-dot" data-h="Присылаете материалы" data-p="Отправляете боту то, что будет на ваших страницах: стихи, рассказ или другой текст, фото картин или изделий, ваши снимки. И свой портрет. Если пишете стихи или прозу, ещё запись, где вы читаете их вслух."><i>4</i><span>Материалы</span></button><button type="button" class="way-dot" data-h="Смотрите свои страницы" data-p="Мы верстаем ваши страницы и показываем их вам до печати. Вы смотрите и говорите, что поправить в тексте или фото."><i>5</i><span>Превью</span></button><button type="button" class="way-dot" data-h="Оплачиваете и ждёте альбом" data-p="Оплата только здесь, в конце января, когда вы увидели и согласовали свои страницы. Потом альбом печатается и едет к вам по почте."><i>6</i><span>Оплата</span></button></div>
+      <div class="way-panel mg"><span class="way-num" aria-hidden="true">1</span><div class="way-body" aria-live="polite"><small>Шаг 1 из 6</small><b>Заполняете анкету</b><p>Нажимаете «Подать заявку» и заполняете анкету: ваши ФИО, адрес, куда прислать альбом, email и ник в Telegram.</p><div class="way-nav"><button type="button" class="prev" disabled>← Назад</button><button type="button" class="next">Дальше →</button></div></div></div>
+    </div>
+    <div class="more-blk rv" id="whatif">
+      <h2>А что, если…</h2>
+      <p class="sub">Выберите своё сомнение, ответим честно.</p>
+      <div class="wi-grid"><div class="wi-q"><button type="button" data-q="у меня мало опыта?" data-h="Большой стаж не нужен" data-p="Профессионалом быть не обязательно. Нам интересно то, что вы делаете, даже если начали недавно или пока показывали работы только близким.">…у меня мало опыта?</button><button type="button" data-q="там одни профессионалы?" data-h="В альбоме рядом разные люди" data-p="В «Гнезде» на соседних страницах член Союза фотографов и библиотекарь из Речицы. У многих участников днём обычная работа, а творчество вечером. Ваши слова мы не переписываем.">…там одни профессионалы?</button><button type="button" data-q="мне уже не двадцать?" data-h="Возраст не важен" data-p="Верхней границы нет. Начать или вернуться к творчеству можно в любом возрасте. Тем, кому меньше 18, нужно согласие родителя.">…мне уже не двадцать?</button><button type="button" data-q="нет фото и не умею оформлять?" data-h="Страницу делаем мы" data-p="От вас работы и ответы на вопросы. Дизайн, вёрстка и корректура на нас. Нет хорошего портрета: сделаем его по вашим обычным снимкам, в альбом он попадёт только с вашего одобрения.">…нет фото и не умею оформлять?</button><button type="button" data-q="заплачу, а мне не понравится?" data-h="Сначала смотрите, потом платите" data-p="Сейчас платить ничего не нужно. Вы видите свои страницы до печати, присылаете правки, и только после согласования, в конце января, оплата. Альбомы, которые мы уже напечатали, можно полистать ниже.">…заплачу, а мне не понравится?</button><button type="button" data-q="альбом только для участников, кто обо мне узнает?" data-h="С альбома всё только начинается" data-p="Печатный альбом получают участники, в широкую продажу он не поступает. А рассказываем о вас мы: совместные посты и рилс в Instagram проекта, рассказ о ваших выставках и вечерах. QR в альбоме ведёт прямо в ваш профиль.">…альбом только для участников, кто обо мне узнает?</button><button type="button" data-q="я делаю сразу разное?" data-h="Расскажите обо всём" data-p="Живопись, графика, стихи, рукоделие: выбирать что-то одно не обязательно. Можно показать всё и рассказать, как вы это соединяете.">…я делаю сразу разное?</button><button type="button" data-q="я не успею к сроку?" data-h="Подстроимся" data-p="Сначала нужна только анкета. Материалы можно прислать позже, по срокам договоримся. А ближе к весне будет новый альбом.">…я не успею к сроку?</button></div><div class="wi-a mg"><div class="wi-body" aria-live="polite"><small>А что, если у меня мало опыта?</small><b>Большой стаж не нужен</b><p>Профессионалом быть не обязательно. Нам интересно то, что вы делаете, даже если начали недавно или пока показывали работы только близким.</p></div></div></div>
+    </div>
+  </div>
+</section>
 
 <section class="shelf" aria-labelledby="shelfH">
   <div class="snow" aria-hidden="true"></div>
@@ -1309,7 +1435,7 @@ function boot(C){
 
   // мягкий свет за курсором в шапке и в ленте альбомов
   (function(){ if (!window.matchMedia || !matchMedia('(hover: hover) and (pointer: fine)').matches) return;
-    var zones = $$('.cover, .shelf').map(function(el){ var g = document.createElement('div'); g.className = 'glow'; g.setAttribute('aria-hidden', 'true'); el.insertBefore(g, el.firstChild); return { el: el, g: g }; });
+    var zones = $$('.cover, .more, .shelf').map(function(el){ var g = document.createElement('div'); g.className = 'glow'; g.setAttribute('aria-hidden', 'true'); el.insertBefore(g, el.firstChild); return { el: el, g: g }; });
     var last = 0, R = 420;
     // искры живут в одном слое поверх страницы, поэтому не обрезаются на границе блоков
     var sparks = document.createElement('div'); sparks.className = 'sparks'; sparks.setAttribute('aria-hidden', 'true'); document.body.appendChild(sparks);
@@ -1509,5 +1635,40 @@ function boot(C){
 })();
 </script>
 
+<script>
+/* 01.01.2027: карточки «что вы получаете», шаги и «а что, если» */
+(function(){ var M = document.getElementById('more'); if (!M) return;
+  function re(el){ el.classList.remove('anim'); void el.offsetWidth; el.classList.add('anim'); }
+  var gts = [].slice.call(M.querySelectorAll('.gt'));
+  gts.forEach(function(g){ g.addEventListener('click', function(){ var was = g.classList.contains('open');
+    gts.forEach(function(x){ x.classList.remove('open'); x.setAttribute('aria-expanded', 'false'); });
+    if (!was) { g.classList.add('open'); g.setAttribute('aria-expanded', 'true'); } }); });
+  var dots = [].slice.call(M.querySelectorAll('.way-dot')), P = M.querySelector('.way-panel'), cur = 0;
+  if (P && dots.length) { var B = P.querySelector('.way-body'), prev = P.querySelector('.prev'), next = P.querySelector('.next');
+    var show = function(i, quiet){ cur = i; dots.forEach(function(d, k){ d.classList.toggle('on', k === i); d.classList.toggle('done', k < i); });
+      P.querySelector('.way-num').textContent = i + 1; P.querySelector('small').textContent = 'Шаг ' + (i + 1) + ' из ' + dots.length;
+      P.querySelector('b').textContent = dots[i].getAttribute('data-h'); P.querySelector('p').textContent = dots[i].getAttribute('data-p');
+      prev.disabled = i === 0; next.disabled = i === dots.length - 1;
+      if (!quiet) { re(B); var line = dots[i].parentNode; if (line.scrollWidth > line.clientWidth) line.scrollTo({ left: dots[i].offsetLeft - line.clientWidth / 2 + dots[i].offsetWidth / 2, behavior: 'smooth' }); } };
+    dots.forEach(function(d, k){ d.addEventListener('click', function(){ show(k); }); });
+    prev.addEventListener('click', function(){ show(Math.max(0, cur - 1)); });
+    next.addEventListener('click', function(){ show(Math.min(dots.length - 1, cur + 1)); });
+    show(0, true); }
+  var qb = [].slice.call(M.querySelectorAll('.wi-q button')), A = M.querySelector('.wi-a');
+  if (A && qb.length) { var AB = A.querySelector('.wi-body'), grid = M.querySelector('.wi-grid'), list = M.querySelector('.wi-q');
+    var narrow = window.matchMedia ? matchMedia('(max-width: 820px)') : { matches: false };
+    var place = function(btn){ if (narrow.matches) { if (btn.nextSibling !== A) list.insertBefore(A, btn.nextSibling); } else if (A.parentNode !== grid) grid.appendChild(A); };
+    var ans = function(i, quiet){ qb.forEach(function(b, k){ b.classList.toggle('on', k === i); b.setAttribute('aria-pressed', k === i ? 'true' : 'false'); });
+      A.querySelector('small').textContent = 'А что, если ' + qb[i].getAttribute('data-q'); A.querySelector('b').textContent = qb[i].getAttribute('data-h'); A.querySelector('p').textContent = qb[i].getAttribute('data-p');
+      place(qb[i]); if (!quiet) re(AB); };
+    qb.forEach(function(b, k){ b.addEventListener('click', function(){ ans(k); }); });
+    var curQ = function(){ for (var k = 0; k < qb.length; k++) if (qb[k].classList.contains('on')) return k; return 0; };
+    if (narrow.addEventListener) narrow.addEventListener('change', function(){ place(qb[curQ()]); });
+    ans(0, true); }
+  var rv = [].slice.call(M.querySelectorAll('.rv'));
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function(es){ es.forEach(function(x){ if (x.isIntersecting) { x.target.classList.add('in'); io.unobserve(x.target); } }); }, { threshold: .12 });
+    rv.forEach(function(x){ io.observe(x); }); } else rv.forEach(function(x){ x.classList.add('in'); });
+})();
+</script>
 </body>
 </html>
